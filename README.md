@@ -56,11 +56,13 @@ GameVault/
 ## Próximos passos
 
 - [X] Guardar os jogos em um array de objetos e gerar os cards pelo JavaScript
-- [ ] Preço nos cards e carrinho de compras (salvo no `localStorage`)
+- [X] Preço nos cards 
+- [ ] Carrinho de compras (salvo no `localStorage`)
 - [ ] Página de detalhes de cada jogo
 - [ ] Checkout simulado
 - [ ] Lista de desejos e ordenação por preço ou nota
 - [ ] Sugestões de jogos ao digitar na busca
+- [ ] Jogo Gratis (Overwatch)
 
 ## Aviso
 

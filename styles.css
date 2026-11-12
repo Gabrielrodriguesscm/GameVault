@@ -144,6 +144,27 @@ p {
     margin: 0;
 }
 
+.game-category {
+    display: inline-block;
+    background-color: rgba(168, 85, 247, 0.2); 
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #e9d5ff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.game-price {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #a0a0a0;
+}
+
 .hidden {
     display: none;
 }
