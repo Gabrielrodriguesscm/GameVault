@@ -17,6 +17,30 @@ header {
     padding: 20px 40px;
 }
 
+#carrinho-painel {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 500px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #18121f;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1000; 
+}
+
+#carrinho-btn {
+    background-color: #a855f7;
+    color: white;
+    border: none;
+    padding: 1px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}   
+
 .search-bar input {
     padding: 10px;
     
@@ -31,6 +55,28 @@ header {
     
     
 }
+
+#carrinho-painel img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+#carrinho-painel li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#carrinho-painel ul {
+  list-style-type: none;
+}
+
 
 input:focus {
     outline: none;
@@ -163,6 +209,19 @@ p {
     margin-top: 8px;
     font-size: 14px;
     color: #a0a0a0;
+}
+
+.btn-add-to-cart {
+    display: inline-block;
+    background-color: #a855f7; 
+    color: white;
+    margin-top: 10px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.3s;   
+    border: none;
 }
 
 .hidden {
@@ -330,7 +389,7 @@ p {
 
 
 .game-card-compact img {
-    display: block;
+    display: inline-block;
     object-fit: cover;
 }
 

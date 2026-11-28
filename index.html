@@ -27,13 +27,22 @@
         </div>
 
         <nav>
-            <ul>
+             <ul>
                 <li><a href="#">Inicio</a></li>
                 <li><a href="#">Jogos</a></li>
                 <li><a href="#">Gêneros</a></li>
                 <li><a href="#">Sobre</a></li>
+                <li><button id="carrinho-btn">🛒</button></li>
             </ul>
         </nav>
+
+        <section class="hidden" id="carrinho-painel">
+            <h2>Carrinho de Compras</h2>
+            <ul id="carrinho-list">
+                         
+            </ul>
+        </section>
+                
     </header>
 
     <main>
@@ -61,7 +70,7 @@
             <div id="game-grids" class="game-grids">
                 <p id="no-results" class="hidden">Nenhum Jogo Encontrado.</p>
 
-                
+
             </div>
         </section>
 
@@ -72,32 +81,29 @@
 
             <div class="game-grids compact">
                 <div class="game-card-compact">
-                    <img src="./images/games-you-may-like-section/4023-Pokemon-Y-Nintendo-3DS-capa-1.jpg" alt="pokémoncoverart">   
+                    <img src="./images/games-you-may-like-section/4023-Pokemon-Y-Nintendo-3DS-capa-1.jpg"
+                        alt="pokémoncoverart">
                     <h3>Pokémon</h3>
                 </div>
 
-                 <div class="game-card-compact">
-                    <img src="./images/games-you-may-like-section/Elden_Ring_capa.jpg" alt="eldenringcoverart">   
-                    <h3>Elden Ring</h3>
-                </div> 
-                
                 <div class="game-card-compact">
-                    <img src="./images/games-you-may-like-section/Bloodborne_capa.png" alt="bloodbornecoverart">   
+                    <img src="./images/games-you-may-like-section/Elden_Ring_capa.jpg" alt="eldenringcoverart">
+                    <h3>Elden Ring</h3>
+                </div>
+
+                <div class="game-card-compact">
+                    <img src="./images/games-you-may-like-section/Bloodborne_capa.png" alt="bloodbornecoverart">
                     <h3>Bloodborne</h3>
                 </div>
 
-                 <div class="game-card-compact">
-                    <img src="./images/games-you-may-like-section/MGS5_TPP.jpg" alt="metalgearvcoverart">   
+                <div class="game-card-compact">
+                    <img src="./images/games-you-may-like-section/MGS5_TPP.jpg" alt="metalgearvcoverart">
                     <h3>Metal Gear Solid V</h3>
                 </div>
 
                 <div class="game-card-compact">
-                    <img src="./images/games-you-may-like-section/Capa-de-Caderno-Roblox.jpg" alt="robloxcoverart">   
-                    <h3>Roblox</h3>
-                </div>
-
-                <div class="game-card-compact">
-                    <img src="./images/games-you-may-like-section/Castlevania_ Symphony of the Night PAL Boxart (Ayami Kojima).jfif" alt="castlevania-cover-art">
+                    <img src="./images/games-you-may-like-section/Castlevania_ Symphony of the Night PAL Boxart (Ayami Kojima).jfif"
+                        alt="castlevania-cover-art">
                     <h3>Castlevania Symphony of the Night</h3>
                 </div>
 
@@ -105,6 +111,43 @@
 
             </div>
         </section>
+
+
+        <section>
+            <div>
+                <h2>Jogos do momento</h2>
+            </div>
+
+            <div class="game-grids compact">
+                <div class="game-card-compact">
+                    <img src="./images/games-of-the-moment/GTA_VI_cover-art.jfif" alt="gta6coverart">
+                    <h3>GTA VI</h3>
+                </div>
+
+                <div class="game-card-compact">
+                    <img src="./images/games-of-the-moment/forza-6-cover-art.png" alt="forza6coverart">
+                    <h3>Forza Horizon 6</h3>
+                </div>
+
+                <div class="game-card-compact">
+                    <img src="./images/games-of-the-moment/phantom-blade-zero-cover-art.jpg"
+                        alt="phantombladezerocoverart">
+                    <h3>Phantom Blade Zero</h3>
+                </div>
+
+                <div class="game-card-compact">
+                    <img src="./images/games-of-the-moment/resident-evil-requiem-cover-art.jpg"
+                        alt="residentevilrequiemcoverart">
+                    <h3>Resident Evil Requiem</h3>
+                </div>
+
+                <div class="game-card-compact">
+                    <img src="./images/games-of-the-moment/zelda-cover-art.jpg" alt="zeldacoverart">
+                    <h3>The Legend of Zelda</h3>
+                </div>
+        </section>
+
+
     </main>
 
     <footer>
@@ -116,4 +159,3 @@
 </body>
 
 </html>
-
