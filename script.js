@@ -7,6 +7,9 @@ const grids = document.querySelector('#game-grids');
 const carrinhoPainel = document.querySelector('#carrinho-painel');
 const carrinhoButton = document.querySelector('#carrinho-btn');
 const carrinhoList = document.querySelector('#carrinho-list');
+const limparCarrinhoButton = document.querySelector('#limpar-carrinho');
+const contadorCarrinho = document.querySelector('#contador-carrinho');
+const totalCarrinho = document.querySelector('#total-carrinho');
 
 let carrinho = [];
 let categoryActive = 'all';
@@ -56,9 +59,9 @@ jogos.forEach(function (jogo) {
             <span class="game-category">${jogo.generos}</span>
             <span class="game-price">
                 ${jogo.preco.toLocaleString('pt-BR', {
-                    style: 'currency',
-                    currency: 'BRL'
-                })}
+        style: 'currency',
+        currency: 'BRL'
+    })}
             </span>
 
             <button class="btn-add-to-cart" data-id="${jogo.id}">
@@ -71,7 +74,7 @@ jogos.forEach(function (jogo) {
 
 grids.addEventListener('click', function (event) {
 
-    // Adicionar ao carrinho
+
     if (event.target.classList.contains('btn-add-to-cart')) {
 
         const idJogo = event.target.dataset.id;
@@ -102,6 +105,17 @@ function renderCarrinho() {
 
     carrinhoList.innerHTML = '';
 
+    const total = carrinho.reduce(function (acumulador, jogo) {
+        return acumulador + jogo.preco;
+    }, 0);
+
+    totalCarrinho.textContent = total.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    contadorCarrinho.textContent = carrinho.length;
+
     carrinho.forEach(function (jogo) {
 
         const item = document.createElement('li');
@@ -111,15 +125,17 @@ function renderCarrinho() {
             <span>${jogo.nome}</span>
             <span>
                 ${jogo.preco.toLocaleString('pt-BR', {
-                    style: 'currency',
-                    currency: 'BRL'
-                })}
+            style: 'currency',
+            currency: 'BRL'
+        })}
             </span>
 
             <button class="remover-jogo" data-id="${jogo.id}">
                 Remover
             </button>
         `;
+
+
 
         carrinhoList.appendChild(item);
     });
@@ -146,6 +162,21 @@ function removerDoCarrinho(idJogo) {
     renderCarrinho();
 
 }
+
+function limparCarrinho() {
+    carrinho = [];
+    renderCarrinho();
+}
+
+limparCarrinhoButton.addEventListener('click', function () {
+    limparCarrinho();
+});
+
+
+
+
+
+
 
 
 botaoExplorar.addEventListener('click', function (event) {

@@ -27,7 +27,7 @@
         </div>
 
         <nav>
-             <ul>
+            <ul>
                 <li><a href="#">Inicio</a></li>
                 <li><a href="#">Jogos</a></li>
                 <li><a href="#">Gêneros</a></li>
@@ -37,12 +37,20 @@
         </nav>
 
         <section class="hidden" id="carrinho-painel">
-            <h2>Carrinho de Compras</h2>
+            <h2>Meu Carrinho (<span id="contador-carrinho">0</span>) </h2>
             <ul id="carrinho-list">
-                         
+
             </ul>
+
+            <p>
+                Total: <span id="total-carrinho">R$ 0,00</span>
+            </p>
+            
+            <button id="limpar-carrinho">
+                Esvaziar carrinho
+            </button>
         </section>
-                
+
     </header>
 
     <main>
