@@ -398,6 +398,32 @@ p {
     border-color: #a855f7;
 }
 
+.remover-jogo {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+#limpar-carrinho {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+#total-carrinho {
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: right;
+}
+
 
 @media (max-width: 768px) {
     header {
