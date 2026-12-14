@@ -268,12 +268,20 @@ document.querySelector('main').addEventListener('click', function (event) {
         return jogo.id === idJogo;
     });
 
-    const jaExiste = carrinho.some(function (jogo) {
+    const jogoExiste = carrinho.find(function (jogo) {
         return jogo.id === idJogo;
     });
 
-    if (jogoSelecionado && !jaExiste) {
-        carrinho.push(jogoSelecionado);
+    if (jogoSelecionado) {
+        if (jogoExiste) {
+            jogoExiste.quantidade++;
+        } else {
+            carrinho.push({
+                ...jogoSelecionado,
+                quantidade: 1
+            });
+        }
+
         renderCarrinho();
     }
 });
@@ -284,29 +292,53 @@ carrinhoButton.addEventListener('click', function () {
 });
 
 // Renderizar carrinho
+
 function renderCarrinho() {
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
 
     carrinhoList.innerHTML = '';
 
+    // Calcular o total considerando as quantidades
     const total = carrinho.reduce(function (acumulador, jogo) {
-        return acumulador + jogo.preco;
+        return acumulador + (jogo.preco * jogo.quantidade);
+    }, 0);
+
+    // Somar todas as unidades do carrinho
+    const quantidadeTotal = carrinho.reduce(function (acumulador, jogo) {
+        return acumulador + jogo.quantidade;
     }, 0);
 
     totalCarrinho.textContent = formatarPreco(total);
-    contadorCarrinho.textContent = carrinho.length;
+    contadorCarrinho.textContent = quantidadeTotal;
 
     if (carrinho.length === 0) {
         carrinhoList.innerHTML = '<li>Seu carrinho está vazio.</li>';
+        return;
     }
 
     carrinho.forEach(function (jogo) {
         const item = document.createElement('li');
 
+        const subtotal = jogo.preco * jogo.quantidade;
+
         item.innerHTML = `
             <img src="${jogo.capa}" alt="${jogo.nome}">
+
             <span>${jogo.nome}</span>
-            <span>${formatarPreco(jogo.preco)}</span>
+
+            <div class="quantidade-controle">
+                <button class="alterar-quantidade"
+                    data-id="${jogo.id}"
+                    data-acao="diminuir">−</button>
+
+                <span>${jogo.quantidade}</span>
+
+                <button class="alterar-quantidade"
+                    data-id="${jogo.id}"
+                    data-acao="aumentar">+</button>
+            </div>
+
+            <span>${formatarPreco(subtotal)}</span>
 
             <button class="remover-jogo" data-id="${jogo.id}">
                 Remover
@@ -316,6 +348,37 @@ function renderCarrinho() {
         carrinhoList.appendChild(item);
     });
 }
+
+
+carrinhoList.addEventListener('click', function (event) {
+    const botao = event.target.closest('.alterar-quantidade');
+
+    if (!botao) return;
+
+    const idJogo = botao.dataset.id;
+    const acao = botao.dataset.acao;
+
+    const jogo = carrinho.find(function (item) {
+        return item.id === idJogo;
+    });
+
+    if (!jogo) return;
+
+    if (acao === 'aumentar') {
+        jogo.quantidade++;
+    } else if (acao === 'diminuir') {
+        jogo.quantidade--;
+
+        if (jogo.quantidade <= 0) {
+            carrinho = carrinho.filter(function (item) {
+                return item.id !== idJogo;
+            });
+        }
+    }
+
+    renderCarrinho();
+});
+
 
 // Remover jogos do carrinho
 carrinhoList.addEventListener('click', function (event) {

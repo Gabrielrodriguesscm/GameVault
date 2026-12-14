@@ -60,7 +60,9 @@ GameVault/
     └── games-of-the-moment/
 ```
 
-## Próximos passos
+# GameVault — Funcionalidades
+
+## Funcionalidades implementadas
 
 - [x] Guardar os jogos em um array de objetos e gerar os cards pelo JavaScript.
 - [x] Exibir preços nos cards.
@@ -68,13 +70,21 @@ GameVault/
 - [x] Implementar filtro por preço.
 - [x] Criar carrinho com adição e remoção de jogos.
 - [x] Calcular automaticamente o total do carrinho.
-- [ ] Implementar ordenação por preço ou nota.
-- [ ] Implementar armazenamento do carrinho com `localStorage`.
+- [x] Implementar ordenação por preço e nome.
+- [x] Implementar armazenamento do carrinho com `localStorage`.
+- [x] Implementar recuperação e tratamento de erros dos dados salvos.
+- [x] Implementar controle de quantidade no carrinho (+ e -).
+- [x] Calcular subtotal por jogo.
+- [x] Atualizar o total conforme as quantidades.
+- [x] Personalizar visualmente os controles de ordenação.
+
+## Funcionalidades pendentes
+
 - [ ] Criar página de detalhes de cada jogo.
 - [ ] Desenvolver checkout simulado.
 - [ ] Criar lista de desejos.
 - [ ] Implementar sugestões de jogos ao digitar na busca.
-- [ ] Destacar jogos gratuitos, como Overwatch.
+- [ ] Destacar visualmente jogos gratuitos, como Overwatch.
 
 ## Aviso
 
