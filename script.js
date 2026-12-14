@@ -11,6 +11,19 @@ const contadorCarrinho = document.querySelector('#contador-carrinho');
 const totalCarrinho = document.querySelector('#total-carrinho');
 const priceSelect = document.querySelector('#price-select');
 const sortSelect = document.querySelector('#sort-select');
+const gameModal = document.getElementById('game-modal');
+const modalCapa = document.getElementById('modal-capa');
+const modalNome = document.getElementById('modal-nome');
+const modalDescricao = document.getElementById('modal-descricao');
+const modalCategoria = document.getElementById('modal-categoria');
+const modalGeneros = document.getElementById('modal-generos');
+const modalPreco = document.getElementById('modal-preco');
+const fecharModal = document.getElementById('fechar-modal');
+const modalAdicionar = document.getElementById('modal-adicionar');
+const modalGaleria = document.getElementById('modal-galeria');
+const modalTrailer = document.getElementById('modal-trailer');
+
+
 
 // Grades onde os jogos serão exibidos
 const grades = {
@@ -36,11 +49,13 @@ try {
 let categoryActive = 'all';
 let searchText = '';
 let priceLimit = Infinity;
+let jogoSelecionado = null;
 
 
 
 
 // Cadastro de todos os jogos
+
 const jogos = [
     {
         id: 'p5r',
@@ -48,6 +63,13 @@ const jogos = [
         categoria: 'rpg',
         secao: 'principal',
         capa: './images/principal-games-section/persona-5-royal-cover-art.webp',
+        imagens: [
+            './images/games-screenshots/persona5/Persona-5-Royal-Screenshot-140.jpg',
+            './images/games-screenshots/persona5/Persona-5-Royal-Screenshot-161.jpg',
+            './images/games-screenshots/persona5/Persona-5-Royal-Screenshot-162.jpg',
+            './images/games-screenshots/persona5/Persona-5-Royal-ss-107.jpg',
+        ],
+        trailer: 'SKpSpvFCZRw',
         descricao: 'Um RPG aclamado pela crítica, conhecido por sua narrativa envolvente e estilo artístico único.',
         generos: 'JRPG/RPG',
         preco: 249.90
@@ -58,6 +80,8 @@ const jogos = [
         categoria: 'fps',
         secao: 'principal',
         capa: './images/principal-games-section/overwatchcoverart.png',
+        imagens: [],
+        trailer: '',
         descricao: 'Jogo de tiro multiplayer com heróis e habilidades únicas.',
         generos: 'FPS/Hero Shooter',
         preco: 0
@@ -68,6 +92,8 @@ const jogos = [
         categoria: 'acao',
         secao: 'principal',
         capa: './images/principal-games-section/7622168-devil-may-cry-5-xbox-one-front-cover.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Um jogo de ação hack and slash desenvolvido pela Capcom.',
         generos: 'Ação/Aventura',
         preco: 129.90
@@ -80,6 +106,8 @@ const jogos = [
         categoria: 'rpg',
         secao: 'recomendados',
         capa: './images/games-you-may-like-section/4023-Pokemon-Y-Nintendo-3DS-capa-1.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma aventura Pokémon pela região de Kalos.',
         generos: 'RPG/Aventura',
         preco: 149.90
@@ -90,6 +118,8 @@ const jogos = [
         categoria: 'rpg',
         secao: 'recomendados',
         capa: './images/games-you-may-like-section/Elden_Ring_capa.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Explore um vasto mundo de fantasia e enfrente desafios.',
         generos: 'RPG/Ação',
         preco: 199.90
@@ -100,6 +130,8 @@ const jogos = [
         categoria: 'rpg',
         secao: 'recomendados',
         capa: './images/games-you-may-like-section/Bloodborne_capa.png',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma aventura sombria em uma cidade repleta de mistérios.',
         generos: 'RPG/Ação',
         preco: 99.90
@@ -110,6 +142,8 @@ const jogos = [
         categoria: 'acao',
         secao: 'recomendados',
         capa: './images/games-you-may-like-section/MGS5_TPP.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Um jogo de ação e espionagem com liberdade estratégica.',
         generos: 'Ação/Stealth',
         preco: 79.90
@@ -120,6 +154,8 @@ const jogos = [
         categoria: 'acao',
         secao: 'recomendados',
         capa: './images/games-you-may-like-section/Castlevania_ Symphony of the Night PAL Boxart (Ayami Kojima).jfif',
+        imagens: [],
+        trailer: '',
         descricao: 'Um clássico de exploração, ação e aventura.',
         generos: 'Ação/Metroidvania',
         preco: 49.90
@@ -132,6 +168,8 @@ const jogos = [
         categoria: 'acao',
         secao: 'momento',
         capa: './images/games-of-the-moment/GTA_VI_cover-art.jfif',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma aventura de ação em mundo aberto.',
         generos: 'Ação/Mundo aberto',
         preco: 299.90
@@ -142,6 +180,8 @@ const jogos = [
         categoria: 'corrida',
         secao: 'momento',
         capa: './images/games-of-the-moment/forza-6-cover-art.png',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma experiência de corrida em mundo aberto.',
         generos: 'Corrida',
         preco: 249.90
@@ -152,6 +192,8 @@ const jogos = [
         categoria: 'acao',
         secao: 'momento',
         capa: './images/games-of-the-moment/phantom-blade-zero-cover-art.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma aventura de ação com combates intensos.',
         generos: 'Ação',
         preco: 199.90
@@ -162,6 +204,8 @@ const jogos = [
         categoria: 'terror',
         secao: 'momento',
         capa: './images/games-of-the-moment/resident-evil-requiem-cover-art.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma experiência de terror e sobrevivência.',
         generos: 'Terror/Survival Horror',
         preco: 249.90
@@ -172,6 +216,8 @@ const jogos = [
         categoria: 'aventura',
         secao: 'momento',
         capa: './images/games-of-the-moment/zelda-cover-art.jpg',
+        imagens: [],
+        trailer: '',
         descricao: 'Uma aventura de exploração em um mundo de fantasia.',
         generos: 'Aventura/RPG',
         preco: 199.90
@@ -205,6 +251,155 @@ sortSelect.addEventListener('change', function () {
 
     renderJogos();
 });
+
+
+
+function abrirModal(idJogo) {
+    const jogo = jogos.find(jogo => jogo.id === idJogo);
+
+    if (!jogo) return;
+
+    jogoSelecionado = jogo;
+
+    // Limpar galeria anterior
+    modalGaleria.innerHTML = '';
+
+    // Preparar imagens
+    const imagens = jogo.imagens || [];
+
+    // Exibir imagem principal
+    modalCapa.src = imagens[0] || jogo.capa;
+    modalCapa.alt = jogo.nome;
+    modalCapa.classList.remove('hidden');
+
+    // Esconder trailer inicialmente
+    modalTrailer.classList.add('hidden');
+    modalTrailer.src = '';
+
+    // Mostrar ou esconder galeria
+    modalGaleria.classList.toggle(
+        'hidden',
+        imagens.length === 0 && !jogo.trailer
+    );
+
+    // Criar miniatura do trailer primeiro
+   
+if (jogo.trailer) {
+    const trailerContainer = document.createElement('div');
+    trailerContainer.classList.add('trailer-thumbnail');
+
+    const trailerThumbnail = document.createElement('img');
+
+    trailerThumbnail.src =
+        `https://img.youtube.com/vi/${jogo.trailer}/hqdefault.jpg`;
+
+    trailerThumbnail.alt = `Trailer de ${jogo.nome}`;
+    trailerThumbnail.title = 'Assistir trailer';
+    trailerThumbnail.classList.add('modal-thumbnail');
+    trailerThumbnail.dataset.tipo = 'trailer';
+    trailerThumbnail.classList.add('active');
+
+    const playIcon = document.createElement('span');
+    playIcon.classList.add('trailer-play-icon');
+    playIcon.textContent = '▶';
+
+    trailerContainer.appendChild(trailerThumbnail);
+    trailerContainer.appendChild(playIcon);
+
+    modalGaleria.appendChild(trailerContainer);
+}
+
+
+    // Criar miniaturas das screenshots
+    imagens.forEach(function (imagem, index) {
+        const screenshot = document.createElement('img');
+
+        screenshot.src = imagem;
+        screenshot.alt = `Screenshot de ${jogo.nome}`;
+        screenshot.classList.add('modal-thumbnail');
+        screenshot.dataset.tipo = 'imagem';
+
+
+
+        modalGaleria.appendChild(screenshot);
+    });
+
+    // Criar miniatura do trailer
+    if (jogo.trailer) {
+        const trailerThumbnail = document.createElement('img');
+
+        trailerThumbnail.src =
+            `https://img.youtube.com/vi/${jogo.trailer}/hqdefault.jpg`;
+
+        trailerThumbnail.alt = `Assistir trailer de ${jogo.nome}`;
+        trailerThumbnail.title = 'Assistir trailer';
+        trailerThumbnail.classList.add('modal-thumbnail');
+        trailerThumbnail.dataset.tipo = 'trailer';
+
+        modalGaleria.appendChild(trailerThumbnail);
+    }
+
+    // Informações do jogo
+    modalNome.textContent = jogo.nome;
+    modalDescricao.textContent = jogo.descricao;
+
+    const categorias = {
+        rpg: 'RPG',
+        fps: 'Tiro em primeira pessoa',
+        acao: 'Ação',
+        corrida: 'Corrida',
+        terror: 'Terror',
+        aventura: 'Aventura'
+    };
+
+    modalCategoria.textContent =
+        categorias[jogo.categoria] || jogo.categoria;
+
+    modalGeneros.textContent = jogo.generos;
+    modalPreco.textContent = formatarPreco(jogo.preco);
+
+    gameModal.classList.remove('hidden');
+}
+
+
+
+
+modalGaleria.addEventListener('click', function (event) {
+    const miniatura = event.target.closest('.modal-thumbnail');
+
+    if (!miniatura) return;
+
+    // Remover destaque das outras miniaturas
+    const miniaturas =
+        modalGaleria.querySelectorAll('.modal-thumbnail');
+
+    miniaturas.forEach(function (item) {
+        item.classList.remove('active');
+    });
+
+    miniatura.classList.add('active');
+
+    // Verificar se clicou no trailer
+    if (miniatura.dataset.tipo === 'trailer') {
+
+        modalCapa.classList.add('hidden');
+
+        modalTrailer.src =
+            `https://www.youtube.com/embed/${jogoSelecionado.trailer}?autoplay=1`;
+
+        modalTrailer.classList.remove('hidden');
+
+        return;
+    }
+
+    // Se clicou em uma screenshot
+    modalTrailer.src = '';
+    modalTrailer.classList.add('hidden');
+
+    modalCapa.src = miniatura.src;
+    modalCapa.classList.remove('hidden');
+});
+
 
 // Formatação de preços
 function formatarPreco(preco) {
@@ -257,33 +452,68 @@ function renderJogos() {
 }
 
 // Adicionar jogos ao carrinho
+// Cliques nos cards e nos botões do carrinho
 document.querySelector('main').addEventListener('click', function (event) {
+
+    // Verificar se clicou no botão de adicionar ao carrinho
     const botao = event.target.closest('.btn-add-to-cart');
 
-    if (!botao) return;
+    if (botao) {
+        const idJogo = botao.dataset.id;
 
-    const idJogo = botao.dataset.id;
+        const jogoDoCatalogo = jogos.find(function (jogo) {
+            return jogo.id === idJogo;
+        });
 
-    const jogoSelecionado = jogos.find(function (jogo) {
-        return jogo.id === idJogo;
-    });
+        const jogoExiste = carrinho.find(function (jogo) {
+            return jogo.id === idJogo;
+        });
 
-    const jogoExiste = carrinho.find(function (jogo) {
-        return jogo.id === idJogo;
-    });
+        if (jogoDoCatalogo) {
+            if (jogoExiste) {
+                jogoExiste.quantidade++;
+            } else {
+                carrinho.push({
+                    ...jogoDoCatalogo,
+                    quantidade: 1
+                });
+            }
 
-    if (jogoSelecionado) {
-        if (jogoExiste) {
-            jogoExiste.quantidade++;
-        } else {
-            carrinho.push({
-                ...jogoSelecionado,
-                quantidade: 1
-            });
+            renderCarrinho();
         }
 
-        renderCarrinho();
+        return;
     }
+
+    // Verificar se clicou em um card
+    const card = event.target.closest('.game-card');
+
+    if (card) {
+        abrirModal(card.dataset.id);
+    }
+});
+
+// Adicionar jogo ao carrinho pelo modal
+modalAdicionar.addEventListener('click', function () {
+
+    if (!jogoSelecionado) return;
+
+    const jogoExiste = carrinho.find(function (jogo) {
+        return jogo.id === jogoSelecionado.id;
+    });
+
+    if (jogoExiste) {
+        jogoExiste.quantidade++;
+    } else {
+        carrinho.push({
+            ...jogoSelecionado,
+            quantidade: 1
+        });
+    }
+
+    renderCarrinho();
+
+    gameModal.classList.add('hidden');
 });
 
 // Abrir e fechar carrinho
@@ -349,6 +579,17 @@ function renderCarrinho() {
     });
 }
 
+// Fechar modal pelo botão X
+fecharModal.addEventListener('click', function () {
+    gameModal.classList.add('hidden');
+});
+
+// Fechar modal ao clicar no fundo
+gameModal.addEventListener('click', function (event) {
+    if (event.target === gameModal) {
+        gameModal.classList.add('hidden');
+    }
+});
 
 carrinhoList.addEventListener('click', function (event) {
     const botao = event.target.closest('.alterar-quantidade');

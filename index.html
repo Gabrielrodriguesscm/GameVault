@@ -149,6 +149,58 @@
         <p>&copy; 2026 GameVault. Todos os direitos reservados.</p>
     </footer>
 
+
+
+    <div id="game-modal" class="game-modal hidden">
+
+        <div class="game-modal-content">
+
+            <button id="fechar-modal" class="close-modal">
+                &times;
+            </button>
+
+
+            <div class="modal-media">
+
+                <div class="modal-viewer">
+
+                    <img id="modal-capa" src="" alt="">
+
+                    <iframe id="modal-trailer" class="hidden" src="" title="Trailer do jogo" allowfullscreen>
+                    </iframe>
+
+                </div>
+
+                <div id="modal-galeria" class="modal-galeria">
+                    <!-- Miniaturas serão criadas pelo JavaScript -->
+                </div>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <h2 id="modal-nome"></h2>
+
+                <p id="modal-descricao"></p>
+
+                <span id="modal-categoria"></span>
+
+                <span id="modal-generos"></span>
+
+                <h3 id="modal-preco"></h3>
+
+                <button id="modal-adicionar">
+                    Adicionar ao carrinho
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
     <script src="./script.js"></script>
 
 </body>
