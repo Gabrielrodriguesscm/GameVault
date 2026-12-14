@@ -252,6 +252,46 @@ sortSelect.addEventListener('change', function () {
     renderJogos();
 });
 
+function trocarImagem(src) {
+    modalCapa.classList.remove('animar-imagem');
+
+    modalCapa.src = src;
+
+    // Reiniciar a animação
+    void modalCapa.offsetWidth;
+
+    modalCapa.classList.add('animar-imagem');
+    
+}
+
+function selecionarMidia(miniatura) {
+    if (!miniatura) return;
+
+    // Atualizar miniatura selecionada
+    document.querySelectorAll('.modal-thumbnail').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    miniatura.classList.add('active');
+
+    // Se for trailer
+    if (miniatura.dataset.tipo === 'trailer') {
+        modalCapa.classList.add('hidden');
+        modalTrailer.classList.remove('hidden');
+
+        modalTrailer.src =
+            `https://www.youtube.com/embed/${jogoSelecionado.trailer}?autoplay=1`;
+
+    } else {
+        // Se for screenshot
+        modalTrailer.src = '';
+        modalTrailer.classList.add('hidden');
+
+        modalCapa.classList.remove('hidden');
+
+        trocarImagem(miniatura.src);
+    }
+}
 
 
 function abrirModal(idJogo) {
@@ -297,7 +337,7 @@ if (jogo.trailer) {
     trailerThumbnail.title = 'Assistir trailer';
     trailerThumbnail.classList.add('modal-thumbnail');
     trailerThumbnail.dataset.tipo = 'trailer';
-    trailerThumbnail.classList.add('active');
+   
 
     const playIcon = document.createElement('span');
     playIcon.classList.add('trailer-play-icon');
@@ -326,6 +366,8 @@ if (jogo.trailer) {
 
     
 
+    
+
     // Informações do jogo
     modalNome.textContent = jogo.nome;
     modalDescricao.textContent = jogo.descricao;
@@ -348,6 +390,48 @@ if (jogo.trailer) {
     gameModal.classList.remove('hidden');
 }
 
+function trocarImagem(src) {
+    modalCapa.classList.remove('animar-imagem');
+
+    modalCapa.src = src;
+
+    // Reiniciar a animação
+    void modalCapa.offsetWidth;
+
+    modalCapa.classList.add('animar-imagem');
+    
+}
+
+function selecionarMidia(miniatura) {
+    if (!miniatura) return;
+
+    // Atualizar miniatura selecionada
+    document.querySelectorAll('.modal-thumbnail').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    miniatura.classList.add('active');
+
+    // Se for trailer
+    if (miniatura.dataset.tipo === 'trailer') {
+        modalCapa.classList.add('hidden');
+        modalTrailer.classList.remove('hidden');
+
+        modalTrailer.src =
+            `https://www.youtube.com/embed/${jogoSelecionado.trailer}?autoplay=1`;
+
+    } else {
+        // Se for screenshot
+        modalTrailer.src = '';
+        modalTrailer.classList.add('hidden');
+
+        modalCapa.classList.remove('hidden');
+
+        trocarImagem(miniatura.src);
+    }
+}
+
+
 
 
 
@@ -356,35 +440,35 @@ modalGaleria.addEventListener('click', function (event) {
 
     if (!miniatura) return;
 
-    // Remover destaque das outras miniaturas
-    const miniaturas =
-        modalGaleria.querySelectorAll('.modal-thumbnail');
+    selecionarMidia(miniatura);
+});
 
-    miniaturas.forEach(function (item) {
-        item.classList.remove('active');
-    });
+const setaAnterior = document.getElementById('galeria-anterior');
+const setaProxima = document.getElementById('galeria-proxima');
 
-    miniatura.classList.add('active');
+function navegarGaleria(direcao) {
+    const miniaturas = [
+        ...modalGaleria.querySelectorAll('.modal-thumbnail')
+    ];
 
-    // Verificar se clicou no trailer
-    if (miniatura.dataset.tipo === 'trailer') {
+    if (miniaturas.length === 0) return;
 
-        modalCapa.classList.add('hidden');
+    const indiceAtual = miniaturas.findIndex(item =>
+        item.classList.contains('active')
+    );
 
-        modalTrailer.src =
-            `https://www.youtube.com/embed/${jogoSelecionado.trailer}?autoplay=1`;
+    const proximoIndice =
+        (indiceAtual + direcao + miniaturas.length) % miniaturas.length;
 
-        modalTrailer.classList.remove('hidden');
+    selecionarMidia(miniaturas[proximoIndice]);
+}
 
-        return;
-    }
+setaAnterior.addEventListener('click', () => {
+    navegarGaleria(-1);
+});
 
-    // Se clicou em uma screenshot
-    modalTrailer.src = '';
-    modalTrailer.classList.add('hidden');
-
-    modalCapa.src = miniatura.src;
-    modalCapa.classList.remove('hidden');
+setaProxima.addEventListener('click', () => {
+    navegarGaleria(1);
 });
 
 

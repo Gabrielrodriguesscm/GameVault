@@ -1059,6 +1059,99 @@ p {
     animation: subirModal 0.35s ease forwards;
 }
 
+/* Zoom nas screenshots */
+.modal-galeria > img,
+.trailer-thumbnail {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal-galeria > img:hover,
+.trailer-thumbnail:hover {
+    transform: scale(1.05);
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Zoom no trailer */
+.trailer-thumbnail {
+    overflow: hidden;
+}
+
+.trailer-thumbnail img {
+    transition: transform 0.3s ease;
+}
+
+.trailer-thumbnail:hover img {
+    transform: scale(1.08);
+}
+
+/* Animação ao trocar screenshot */
+@keyframes trocarScreenshot {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-viewer img.animar-imagem {
+    animation: trocarScreenshot 0.35s ease;
+}
+
+/* Setas da galeria */
+.modal-viewer {
+    position: relative;
+}
+
+.galeria-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(20, 12, 35, 0.8);
+    border: 1px solid rgba(168, 85, 247, 0.6);
+    border-radius: 50%;
+
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.galeria-seta:hover {
+    background: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+.galeria-seta.anterior {
+    left: 12px;
+}
+
+.galeria-seta.proxima {
+    right: 12px;
+}
+
+@media (max-width: 768px) {
+    .galeria-seta {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+}
+
 @keyframes aparecerModal {
     from { opacity: 0; }
     to { opacity: 1; }
