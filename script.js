@@ -324,20 +324,7 @@ if (jogo.trailer) {
         modalGaleria.appendChild(screenshot);
     });
 
-    // Criar miniatura do trailer
-    if (jogo.trailer) {
-        const trailerThumbnail = document.createElement('img');
-
-        trailerThumbnail.src =
-            `https://img.youtube.com/vi/${jogo.trailer}/hqdefault.jpg`;
-
-        trailerThumbnail.alt = `Assistir trailer de ${jogo.nome}`;
-        trailerThumbnail.title = 'Assistir trailer';
-        trailerThumbnail.classList.add('modal-thumbnail');
-        trailerThumbnail.dataset.tipo = 'trailer';
-
-        modalGaleria.appendChild(trailerThumbnail);
-    }
+    
 
     // Informações do jogo
     modalNome.textContent = jogo.nome;
