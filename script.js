@@ -22,6 +22,7 @@ const fecharModal = document.getElementById('fechar-modal');
 const modalAdicionar = document.getElementById('modal-adicionar');
 const modalGaleria = document.getElementById('modal-galeria');
 const modalTrailer = document.getElementById('modal-trailer');
+const contadorCarrinhoPainel = document.querySelector('#contador-carrinho-painel');   
 
 
 
@@ -611,6 +612,7 @@ function renderCarrinho() {
 
     totalCarrinho.textContent = formatarPreco(total);
     contadorCarrinho.textContent = quantidadeTotal;
+    contadorCarrinhoPainel.textContent = quantidadeTotal;
 
     if (carrinho.length === 0) {
         carrinhoList.innerHTML = '<li>Seu carrinho está vazio.</li>';
