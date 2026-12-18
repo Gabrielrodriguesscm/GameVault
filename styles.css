@@ -1156,6 +1156,78 @@ p {
     right: 12px;
 }
 
+
+.btn-favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(15, 10, 25, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 50%;
+
+    color: white;
+    font-size: 25px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-favorito:hover {
+    background: #a855f7;
+    transform: scale(1.1);
+}
+
+.btn-favorito.ativo {
+    color: #ff4d79;
+    border-color: #ff4d79;
+}
+
+/* Grade exclusiva dos favoritos */
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Efeito visual dos cards favoritos */
+.favorites-grid .game-card {
+    border-color: rgba(168, 85, 247, 0.5);
+}
+
+.favorites-grid .game-card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+}
+
+#favorites-section {
+    margin-bottom: 60px;
+    padding: 0 20px;
+}
+
+.favorites-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 25px auto 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+
 @media (max-width: 768px) {
     .galeria-seta {
         width: 36px;

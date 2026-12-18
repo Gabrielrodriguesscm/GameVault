@@ -31,6 +31,7 @@
                 <li><a href="#">Inicio</a></li>
                 <li><a href="#">Jogos</a></li>
                 <li><a href="#">Gêneros</a></li>
+                <li><a href="#favorites-section">♡ Favoritos</a></li>
                 <li><a href="#">Sobre</a></li>
                 <li>
                     <button id="carrinho-btn" class="cart-button">
@@ -118,30 +119,41 @@
                 </select>
             </div>
         </div>
+        <section id="favorites-section" class="games-section">
+            <h2>♡ Meus Favoritos</h2>
+
+            <div id="favorites-grid" class="game-grids compact favorites-grid"></div>
+
+            <p id="empty-favorites" class="hidden">
+                Você ainda não adicionou nenhum jogo aos favoritos.
+            </p>
+        </section>
 
         <div id="games">
-            <section id="principal-section" class="games-section">
-                <h2>Principais Jogos</h2>
 
-                <div id="game-grids" class="game-grids"></div>
-            </section>
+            <div id="games">
+                <section id="principal-section" class="games-section">
+                    <h2>Principais Jogos</h2>
 
-            <section id="recommendations-section" class="games-section">
-                <h2>Jogos que você pode gostar</h2>
+                    <div id="game-grids" class="game-grids"></div>
+                </section>
 
-                <div id="recommendations-grid" class="game-grids compact"></div>
-            </section>
+                <section id="recommendations-section" class="games-section">
+                    <h2>Jogos que você pode gostar</h2>
 
-            <section id="trending-section" class="games-section">
-                <h2>Jogos do momento</h2>
+                    <div id="recommendations-grid" class="game-grids compact"></div>
+                </section>
 
-                <div id="trending-grid" class="game-grids compact"></div>
-            </section>
-        </div>
+                <section id="trending-section" class="games-section">
+                    <h2>Jogos do momento</h2>
 
-        <p id="no-results" class="hidden">
-            Nenhum jogo encontrado.
-        </p>
+                    <div id="trending-grid" class="game-grids compact"></div>
+                </section>
+            </div>
+
+            <p id="no-results" class="hidden">
+                Nenhum jogo encontrado.
+            </p>
     </main>
 
 

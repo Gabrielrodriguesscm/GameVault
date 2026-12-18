@@ -22,7 +22,10 @@ const fecharModal = document.getElementById('fechar-modal');
 const modalAdicionar = document.getElementById('modal-adicionar');
 const modalGaleria = document.getElementById('modal-galeria');
 const modalTrailer = document.getElementById('modal-trailer');
-const contadorCarrinhoPainel = document.querySelector('#contador-carrinho-painel');   
+const contadorCarrinhoPainel = document.querySelector('#contador-carrinho-painel');
+const favoritesGrid = document.querySelector('#favorites-grid');
+const emptyFavorites = document.querySelector('#empty-favorites');
+const favoritesSection = document.querySelector('#favorites-section');
 
 
 
@@ -51,6 +54,18 @@ let categoryActive = 'all';
 let searchText = '';
 let priceLimit = Infinity;
 let jogoSelecionado = null;
+
+let favoritos = [];
+
+try {
+    const favoritosSalvos = localStorage.getItem('favoritos');
+
+    if (favoritosSalvos) {
+        favoritos = JSON.parse(favoritosSalvos);
+    }
+} catch (erro) {
+    console.error('Erro ao carregar favoritos:', erro);
+}
 
 
 
@@ -322,7 +337,7 @@ function trocarImagem(src) {
     void modalCapa.offsetWidth;
 
     modalCapa.classList.add('animar-imagem');
-    
+
 }
 
 function selecionarMidia(miniatura) {
@@ -384,31 +399,31 @@ function abrirModal(idJogo) {
     );
 
     // Criar miniatura do trailer primeiro
-   
-if (jogo.trailer) {
-    const trailerContainer = document.createElement('div');
-    trailerContainer.classList.add('trailer-thumbnail');
 
-    const trailerThumbnail = document.createElement('img');
+    if (jogo.trailer) {
+        const trailerContainer = document.createElement('div');
+        trailerContainer.classList.add('trailer-thumbnail');
 
-    trailerThumbnail.src =
-        `https://img.youtube.com/vi/${jogo.trailer}/hqdefault.jpg`;
+        const trailerThumbnail = document.createElement('img');
 
-    trailerThumbnail.alt = `Trailer de ${jogo.nome}`;
-    trailerThumbnail.title = 'Assistir trailer';
-    trailerThumbnail.classList.add('modal-thumbnail');
-    trailerThumbnail.dataset.tipo = 'trailer';
-   
+        trailerThumbnail.src =
+            `https://img.youtube.com/vi/${jogo.trailer}/hqdefault.jpg`;
 
-    const playIcon = document.createElement('span');
-    playIcon.classList.add('trailer-play-icon');
-    playIcon.textContent = '▶';
+        trailerThumbnail.alt = `Trailer de ${jogo.nome}`;
+        trailerThumbnail.title = 'Assistir trailer';
+        trailerThumbnail.classList.add('modal-thumbnail');
+        trailerThumbnail.dataset.tipo = 'trailer';
 
-    trailerContainer.appendChild(trailerThumbnail);
-    trailerContainer.appendChild(playIcon);
 
-    modalGaleria.appendChild(trailerContainer);
-}
+        const playIcon = document.createElement('span');
+        playIcon.classList.add('trailer-play-icon');
+        playIcon.textContent = '▶';
+
+        trailerContainer.appendChild(trailerThumbnail);
+        trailerContainer.appendChild(playIcon);
+
+        modalGaleria.appendChild(trailerContainer);
+    }
 
 
     // Criar miniaturas das screenshots
@@ -425,9 +440,9 @@ if (jogo.trailer) {
         modalGaleria.appendChild(screenshot);
     });
 
-    
 
-    
+
+
 
     // Informações do jogo
     modalNome.textContent = jogo.nome;
@@ -460,7 +475,7 @@ function trocarImagem(src) {
     void modalCapa.offsetWidth;
 
     modalCapa.classList.add('animar-imagem');
-    
+
 }
 
 function selecionarMidia(miniatura) {
@@ -546,8 +561,8 @@ function formatarPreco(preco) {
 }
 
 // Criar os cards automaticamente
-function renderJogos() {
 
+function renderJogos() {
 
     Object.values(grades).forEach(function (grade) {
         grade.innerHTML = '';
@@ -563,6 +578,12 @@ function renderJogos() {
         card.innerHTML = `
             <div class="card-image-container">
                 <img src="${jogo.capa}" alt="${jogo.nome}">
+
+                <button class="btn-favorito ${favoritos.includes(jogo.id) ? 'ativo' : ''}"
+                data-id="${jogo.id}" type="button">
+                ${favoritos.includes(jogo.id) ? '♥' : '♡'}
+                </button>
+            
                 <div class="card-overlay">
                     <p>${jogo.descricao}</p>
                 </div>
@@ -577,10 +598,85 @@ function renderJogos() {
             </button>
         `;
 
+        const botaoFavorito = card.querySelector('.btn-favorito');
+
+        botaoFavorito.addEventListener('click', function (event) {
+            event.stopPropagation();
+            alternarFavorito(jogo.id);
+        });
         grades[jogo.secao].appendChild(card);
     });
 
+    
+
     aplicarFiltro();
+}
+
+function alternarFavorito(idJogo) {
+    const jaFavoritado = favoritos.includes(idJogo);
+
+    if (jaFavoritado) {
+        favoritos = favoritos.filter(id => id !== idJogo);
+    } else {
+        favoritos.push(idJogo);
+    }
+
+    localStorage.setItem('favoritos', JSON.stringify(favoritos));
+
+    renderJogos();
+    renderFavoritos();
+}
+
+function renderFavoritos() {
+    favoritesGrid.innerHTML = '';
+    favoritesSection.classList.remove('hidden');
+
+    const jogosFavoritados = jogos.filter(jogo =>
+        favoritos.includes(jogo.id)
+    );
+
+    emptyFavorites.classList.toggle(
+        'hidden',
+        jogosFavoritados.length > 0
+    );
+
+    jogosFavoritados.forEach(jogo => {
+        const card = document.createElement('div');
+
+        card.classList.add('game-card');
+        card.dataset.id = jogo.id;
+
+        card.innerHTML = `
+            <div class="card-image-container">
+                <img src="${jogo.capa}" alt="${jogo.nome}">
+
+                <button class="btn-favorito ativo" type="button">
+                    ♥
+                </button>
+
+                <div class="card-overlay">
+                    <p>${jogo.descricao}</p>
+                </div>
+            </div>
+
+            <h3>${jogo.nome}</h3>
+            <span class="game-category">${jogo.generos}</span>
+            <span class="game-price">${formatarPreco(jogo.preco)}</span>
+
+            <button class="btn-add-to-cart" data-id="${jogo.id}">
+                Adicionar ao Carrinho
+            </button>
+        `;
+
+        const botaoFavorito = card.querySelector('.btn-favorito');
+
+        botaoFavorito.addEventListener('click', function (event) {
+            event.stopPropagation();
+            alternarFavorito(jogo.id);
+        });
+
+        favoritesGrid.appendChild(card);
+    });
 }
 
 // Adicionar jogos ao carrinho
@@ -821,7 +917,7 @@ searchBar.addEventListener('input', function () {
 function aplicarFiltro() {
     let visiveis = 0;
 
-    const gameCards = document.querySelectorAll('.game-card');
+    const gameCards = document.querySelectorAll('#games .game-card');
 
     gameCards.forEach(function (card) {
         const nome = card.querySelector('h3').textContent.toLowerCase();
@@ -847,7 +943,7 @@ function aplicarFiltro() {
     });
 
     // Esconder seções sem jogos visíveis
-    document.querySelectorAll('.games-section').forEach(function (secao) {
+    document.querySelectorAll('#games .games-section').forEach(function (secao) {
         const cardsVisiveis = secao.querySelectorAll('.game-card:not(.hidden)');
 
         secao.classList.toggle('hidden', cardsVisiveis.length === 0);
@@ -859,3 +955,4 @@ function aplicarFiltro() {
 // Inicialização
 renderJogos();
 renderCarrinho();
+renderFavoritos();
