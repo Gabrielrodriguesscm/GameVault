@@ -2,6 +2,9 @@
 const botaoExplorar = document.querySelector('.btn-primary');
 const semResultado = document.querySelector('#no-results');
 const searchBar = document.querySelector('.search-bar input');
+const searchSuggestions = document.querySelector('#search-suggestions');
+const clearSearchButton = document.querySelector('#clear-search');
+let sugestaoSelecionada = -1;
 const botaoFiltro = document.querySelectorAll('.filter-btn');
 const carrinhoPainel = document.querySelector('#carrinho-painel');
 const carrinhoButton = document.querySelector('#carrinho-btn');
@@ -54,6 +57,7 @@ let categoryActive = 'all';
 let searchText = '';
 let priceLimit = Infinity;
 let jogoSelecionado = null;
+
 
 let favoritos = [];
 
@@ -907,10 +911,144 @@ priceSelect.addEventListener('change', function () {
     aplicarFiltro();
 });
 
-// Busca
+// Busca inteligente
+// Busca inteligente
 searchBar.addEventListener('input', function () {
     searchText = searchBar.value.toLowerCase().trim();
+
+    clearSearchButton.classList.toggle(
+        'hidden',
+        searchBar.value.length === 0
+    );
+
     aplicarFiltro();
+    mostrarSugestoes();
+});
+
+// Mostrar sugestões enquanto digita
+function mostrarSugestoes() {
+    searchSuggestions.innerHTML = '';
+
+    if (searchText === '') {
+        searchSuggestions.classList.add('hidden');
+        return;
+    }
+
+    const resultados = jogos.filter(function (jogo) {
+        const nome = jogo.nome.toLowerCase();
+        const generos = jogo.generos.toLowerCase();
+
+        return nome.includes(searchText) ||
+            generos.includes(searchText);
+    });
+
+    const sugestoes = resultados.slice(0, 5);
+    sugestaoSelecionada = -1;
+
+    if (sugestoes.length === 0) {
+        searchSuggestions.classList.add('hidden');
+        return;
+    }
+
+    sugestoes.forEach(function (jogo) {
+        const item = document.createElement('div');
+
+        item.classList.add('suggestion-item');
+
+        item.innerHTML = `
+            <img src="${jogo.capa}" alt="${jogo.nome}">
+
+            <div class="suggestion-info">
+                <h4>${jogo.nome}</h4>
+                <span>${jogo.generos}</span>
+            </div>
+        `;
+
+        item.addEventListener('click', function () {
+            searchBar.value = jogo.nome;
+            searchText = jogo.nome.toLowerCase();
+
+            aplicarFiltro();
+            searchSuggestions.classList.add('hidden');
+
+            abrirModal(jogo.id);
+        });
+
+        searchSuggestions.appendChild(item);
+    });
+
+    searchSuggestions.classList.remove('hidden');
+}
+// Limpar pesquisa
+clearSearchButton.addEventListener('click', function () {
+    searchBar.value = '';
+    searchText = '';
+    sugestaoSelecionada = -1;
+
+    searchSuggestions.innerHTML = '';
+    searchSuggestions.classList.add('hidden');
+    clearSearchButton.classList.add('hidden');
+
+    aplicarFiltro();
+
+    searchBar.focus();
+});
+
+// Navegação pelas sugestões com o teclado
+searchBar.addEventListener('keydown', function (event) {
+    const sugestoes = searchSuggestions.querySelectorAll('.suggestion-item');
+
+    if (sugestoes.length === 0) {
+        return;
+    }
+
+    if (event.key === 'ArrowDown') {
+        event.preventDefault();
+
+        sugestaoSelecionada++;
+
+        if (sugestaoSelecionada >= sugestoes.length) {
+            sugestaoSelecionada = 0;
+        }
+    }
+
+    else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+
+        sugestaoSelecionada--;
+
+        if (sugestaoSelecionada < 0) {
+            sugestaoSelecionada = sugestoes.length - 1;
+        }
+    }
+
+    else if (event.key === 'Enter' && sugestaoSelecionada >= 0) {
+        event.preventDefault();
+        sugestoes[sugestaoSelecionada].click();
+        return;
+    }
+
+    // Atualiza o destaque visual
+    sugestoes.forEach(function (item, index) {
+        item.classList.toggle(
+            'selecionada',
+            index === sugestaoSelecionada
+        );
+    });
+});
+
+// Fechar sugestões ao clicar fora da busca
+document.addEventListener('click', function (event) {
+    if (!event.target.closest('.search-bar')) {
+        searchSuggestions.classList.add('hidden');
+    }
+});
+
+// Fechar sugestões com ESC
+searchBar.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        searchSuggestions.classList.add('hidden');
+    }
 });
 
 // Aplicar todos os filtros

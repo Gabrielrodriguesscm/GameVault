@@ -86,7 +86,7 @@ Vitrine de jogos desenvolvida com HTML, CSS e JavaScript puros. O projeto começ
 
 - [X] Criar lista de desejos (favoritos).
 - [X] Salvar os jogos favoritos utilizando `localStorage`.
-- [ ] Implementar sugestões de jogos ao digitar na busca.
+- [X] Implementar sugestões de jogos ao digitar na busca.
 
 ### Etapa 2 — Sistema de compras
 
