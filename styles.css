@@ -1226,6 +1226,181 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Painel do carrinho */
+#carrinho-painel {
+    position: absolute;
+    top: 85px;
+    right: 30px;
+    width: 320px;
+    padding: 20px;
+    background: #18121f;
+    border: 1px solid #3b2855;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+/* Título */
+#carrinho-painel h2 {
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Lista */
+#carrinho-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Cada produto */
+#carrinho-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #352741;
+    color: white;
+    font-size: 12px;
+}
+
+/* Imagem do jogo */
+#carrinho-list img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+/* Nome do jogo */
+#carrinho-list li > span:first-of-type {
+    flex: 1;
+    font-weight: 600;
+}
+
+/* Controles de quantidade */
+.quantidade-controle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.quantidade-controle button {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 5px;
+    background: #a855f7;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.quantidade-controle button:hover {
+    background: #c084fc;
+}
+
+/* Total */
+#carrinho-painel p {
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* Botões remover e esvaziar */
+.remover-jogo,
+#limpar-carrinho {
+    border: none;
+    border-radius: 20px;
+    background: #ef476f;
+    color: white;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remover-jogo:hover,
+#limpar-carrinho:hover {
+    background: #ff6687;
+    transform: scale(1.05);
+}
+
+/* Centralizar botão esvaziar */
+#limpar-carrinho {
+    display: block;
+    margin: 0 auto;
+    padding: 8px 14px;
+}
+
+/* Painel maior */
+#carrinho-painel {
+    width: 420px;
+    padding: 26px;
+    border-radius: 16px;
+}
+
+/* Título */
+#carrinho-painel h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+/* Itens */
+#carrinho-list li {
+    gap: 12px;
+    padding: 16px 0;
+    font-size: 14px;
+}
+
+/* Imagens */
+#carrinho-list img {
+    width: 85px;
+    height: 85px;
+}
+
+/* Nome do jogo */
+#carrinho-list li > span:first-of-type {
+    font-size: 14px;
+}
+
+/* Quantidade */
+.quantidade-controle {
+    gap: 5px;
+    font-size: 14px;
+}
+
+.quantidade-controle button {
+    width: 27px;
+    height: 27px;
+    font-size: 16px;
+}
+
+/* Preço individual */
+#carrinho-list li > span:last-of-type {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Botões */
+.remover-jogo,
+#limpar-carrinho {
+    font-size: 13px;
+    padding: 9px 13px;
+}
+
+/* Total */
+#carrinho-painel p {
+    font-size: 16px;
+    margin: 20px 0;
+}
+
 
 
 @media (max-width: 768px) {
