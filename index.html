@@ -5,16 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameVault</title>
+
     <link rel="stylesheet" href="./styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
 </head>
 
 <body>
@@ -38,6 +36,7 @@
                 <li><a href="#">Gêneros</a></li>
                 <li><a href="#favorites-section">♡ Favoritos</a></li>
                 <li><a href="#">Sobre</a></li>
+
                 <li>
                     <button id="carrinho-btn" class="cart-button">
                         <span class="cart-icon">
@@ -51,18 +50,20 @@
                         </span>
 
                         <span>Carrinho</span>
-
                         <span id="contador-carrinho" class="cart-count">0</span>
                     </button>
                 </li>
             </ul>
         </nav>
 
-        <section class="hidden" id="carrinho-painel">
-            <h2>Meu Carrinho (<span id="contador-carrinho-painel">0</span>)</h2>
-            <ul id="carrinho-list">
+        <section id="carrinho-painel">
 
-            </ul>
+            <button type="button" id="fechar-carrinho" class="fechar-carrinho" aria-label="Fechar carrinho">
+                &times;
+            </button>
+            <h2>Meu Carrinho (<span id="contador-carrinho-painel">0</span>)</h2>
+
+            <ul id="carrinho-list"></ul>
 
             <p>
                 Total: <span id="total-carrinho">R$ 0,00</span>
@@ -71,16 +72,18 @@
             <button id="limpar-carrinho">
                 Esvaziar carrinho
             </button>
+
+
         </section>
-
     </header>
-
 
     <main>
         <section class="hero">
             <div class="hero-content">
                 <span class="hero-tag">Destaque da Semana</span>
+
                 <h2 class="hero-title">Descubra seu próximo jogo favorito!</h2>
+
                 <p>
                     Descubra uma nova era de jogos com nossa seleção
                     exclusiva de títulos mais recentes e clássicos.
@@ -116,6 +119,7 @@
 
             <div class="sort-filter">
                 <label for="sort-select">Ordenar por:</label>
+
                 <select id="sort-select">
                     <option value="default">Padrão</option>
                     <option value="price-asc">Menor preço</option>
@@ -124,6 +128,7 @@
                 </select>
             </div>
         </div>
+
         <section id="favorites-section" class="games-section">
             <h2>♡ Meus Favoritos</h2>
 
@@ -135,50 +140,39 @@
         </section>
 
         <div id="games">
+            <section id="principal-section" class="games-section">
+                <h2>Principais Jogos</h2>
+                <div id="game-grids" class="game-grids"></div>
+            </section>
 
-            <div id="games">
-                <section id="principal-section" class="games-section">
-                    <h2>Principais Jogos</h2>
+            <section id="recommendations-section" class="games-section">
+                <h2>Jogos que você pode gostar</h2>
+                <div id="recommendations-grid" class="game-grids compact"></div>
+            </section>
 
-                    <div id="game-grids" class="game-grids"></div>
-                </section>
-
-                <section id="recommendations-section" class="games-section">
-                    <h2>Jogos que você pode gostar</h2>
-
-                    <div id="recommendations-grid" class="game-grids compact"></div>
-                </section>
-
-                <section id="trending-section" class="games-section">
-                    <h2>Jogos do momento</h2>
-
-                    <div id="trending-grid" class="game-grids compact"></div>
-                </section>
-            </div>
+            <section id="trending-section" class="games-section">
+                <h2>Jogos do momento</h2>
+                <div id="trending-grid" class="game-grids compact"></div>
+            </section>
 
             <p id="no-results" class="hidden">
                 Nenhum jogo encontrado.
             </p>
+        </div>
     </main>
-
 
     <footer>
         <p>&copy; 2026 GameVault. Todos os direitos reservados.</p>
     </footer>
 
-
-
     <div id="game-modal" class="game-modal hidden">
-
         <div class="game-modal-content">
 
             <button id="fechar-modal" class="close-modal">
                 &times;
             </button>
 
-
             <div class="modal-media">
-
                 <div class="modal-viewer">
 
                     <button id="galeria-anterior" class="galeria-seta anterior">
@@ -199,18 +193,14 @@
                 <div id="modal-galeria" class="modal-galeria">
                     <!-- Miniaturas serão criadas pelo JavaScript -->
                 </div>
-
             </div>
 
-
             <div class="modal-info">
-
                 <h2 id="modal-nome"></h2>
 
                 <p id="modal-descricao"></p>
 
                 <span id="modal-categoria"></span>
-
                 <span id="modal-generos"></span>
 
                 <h3 id="modal-preco"></h3>
@@ -218,15 +208,13 @@
                 <button id="modal-adicionar">
                     Adicionar ao carrinho
                 </button>
-
             </div>
 
         </div>
-
     </div>
 
-
-    <script src="./script.js"></script>
+    <!-- Por enquanto, mantemos o JavaScript original -->
+    <script type="module" src="./script.js"></script>
 
 </body>
 

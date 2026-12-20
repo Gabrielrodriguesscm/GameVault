@@ -1,0 +1,347 @@
+
+/* =================================
+   GAMEVAULT - MODAL
+================================= */
+
+/* Janela principal */
+.game-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.game-modal.hidden {
+    display: none;
+}
+
+/* Conteúdo do modal */
+.game-modal-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 45px 35px;
+    border-radius: 16px;
+    background: #171525;
+    color: white;
+}
+
+/* Área de mídia */
+.modal-media {
+    flex: 1.2;
+    min-width: 0;
+}
+
+/* Player principal */
+.modal-viewer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #080713;
+}
+
+.modal-viewer img,
+.modal-viewer iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.modal-viewer img {
+    object-fit: contain;
+}
+
+.modal-viewer iframe {
+    object-fit: fill;
+}
+
+.modal-viewer .hidden {
+    display: none;
+}
+
+/* Galeria horizontal */
+.modal-galeria {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 23%;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 3px 2px 12px;
+    overflow-x: auto;
+}
+
+.modal-galeria.hidden {
+    display: none;
+}
+
+.modal-galeria > img {
+    width: 100%;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Miniaturas */
+.modal-galeria img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 9px;
+    cursor: pointer;
+    opacity: 0.65;
+    border: 2px solid transparent;
+    transition: 0.3s ease;
+}
+
+.modal-galeria img:hover {
+    opacity: 1;
+}
+
+.modal-galeria img.active {
+    opacity: 1;
+    border-color: #a855f7;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Barra de rolagem da galeria */
+.modal-galeria::-webkit-scrollbar {
+    height: 6px;
+}
+
+.modal-galeria::-webkit-scrollbar-thumb {
+    background: #7040c0;
+    border-radius: 10px;
+}
+
+/* Informações do jogo */
+.modal-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Botão de fechar */
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 10px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    background: #a855f7;
+    transform: rotate(90deg);
+}
+
+/* Etiquetas */
+#modal-categoria,
+#modal-generos {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#modal-categoria {
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #c084fc;
+    text-transform: uppercase;
+}
+
+#modal-generos {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #d4d4d8;
+}
+
+/* Botão de adicionar ao carrinho */
+#modal-adicionar {
+    width: 100%;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #9333ea, #a855f7);
+    color: white;
+    border: 1px solid #c084fc;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#modal-adicionar:hover {
+    background: linear-gradient(135deg, #a855f7, #c084fc);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(168, 85, 247, 0.35);
+}
+
+#modal-adicionar:active {
+    transform: scale(0.98);
+}
+
+/* Miniatura do trailer */
+.trailer-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.trailer-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.trailer-thumbnail:hover {
+    transform: scale(1.05);
+    opacity: 1;
+    z-index: 2;
+}
+
+.trailer-thumbnail:hover img {
+    transform: scale(1.08);
+}
+
+.trailer-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #a855f7;
+    color: white;
+    border-radius: 50%;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.modal-thumbnail[data-tipo="trailer"] {
+    border: 2px solid rgba(168, 85, 247, 0.4);
+}
+
+.modal-thumbnail[data-tipo="trailer"]:hover {
+    border-color: #a855f7;
+}
+
+/* Zoom nas imagens da galeria */
+.modal-galeria > img:hover {
+    transform: scale(1.05);
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Animação do modal */
+.game-modal:not(.hidden) {
+    animation: aparecerModal 0.3s ease forwards;
+}
+
+.game-modal:not(.hidden) .game-modal-content {
+    animation: subirModal 0.35s ease forwards;
+}
+
+/* Animação ao trocar screenshot */
+@keyframes trocarScreenshot {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-viewer img.animar-imagem {
+    animation: trocarScreenshot 0.35s ease;
+}
+
+/* Setas da galeria */
+.galeria-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 12, 35, 0.8);
+    border: 1px solid rgba(168, 85, 247, 0.6);
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.galeria-seta:hover {
+    background: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+.galeria-seta.anterior {
+    left: 12px;
+}
+
+.galeria-seta.proxima {
+    right: 12px;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes subirModal {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

@@ -1,0 +1,212 @@
+
+/* =================================
+   GAMEVAULT - CARDS DOS JOGOS
+================================= */
+
+/* Grade principal */
+.game-grids {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 340px));
+    gap: 25px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+/* Card de jogo */
+.game-card {
+    background-color: #18121f;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #2a1f3d;
+    transition: transform 0.3s ease, border-color 0.3s;
+    cursor: pointer;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+}
+
+/* Imagem do card */
+.game-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Informações do jogo */
+.game-card h3 {
+    margin: 15px 0 5px 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 18px;
+}
+
+.game-card p {
+    color: #a0a0a0;
+    font-size: 14px;
+    margin: 0;
+}
+
+.game-category {
+    display: inline-block;
+    background-color: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #e9d5ff;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.game-price {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e9d5ff;
+}
+
+/* Imagem com descrição sobreposta */
+.card-image-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.card-image-container:hover .card-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Etiqueta de categoria na imagem */
+.category-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #e9d5ff;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Cards compactos */
+.compact {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.game-card-compact {
+    background-color: #18121f;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #2a1f3d;
+    transition: transform 0.3s ease, border-color 0.3s;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.game-card-compact img {
+    display: inline-block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.game-card-compact:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+}
+
+/* Botão de favoritos */
+.btn-favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 10, 25, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 50%;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-favorito:hover {
+    background: #a855f7;
+    transform: scale(1.1);
+}
+
+.btn-favorito.ativo {
+    color: #ff4d79;
+    border-color: #ff4d79;
+}
+
+/* Grade de favoritos */
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 25px auto 0;
+}
+
+.favorites-grid .game-card {
+    border-color: rgba(168, 85, 247, 0.5);
+}
+
+.favorites-grid .game-card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+}
+
+#favorites-section {
+    margin-bottom: 60px;
+    padding: 0 20px;
+}

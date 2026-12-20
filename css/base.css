@@ -1,0 +1,45 @@
+
+/* =================================
+   GAMEVAULT - CONFIGURAÇÕES BASE
+================================= */
+
+/* Reset global */
+* {
+    box-sizing: border-box;
+}
+
+/* Variáveis globais */
+:root {
+    --cor-fundo: #08060b;
+    --cor-fundo-card: #18121f;
+    --cor-roxo: #a855f7;
+    --cor-roxo-claro: #c084fc;
+    --cor-borda: #2a1f3d;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #a0a0a0;
+    --cor-vermelho: #ef476f;
+}
+
+/* Configurações gerais */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        circle at top center,
+        #130f1c 0%,
+        #08060b 60%,
+        #000000 100%
+    );
+    background-attachment: fixed;
+    font-family: "Inter", sans-serif;
+    color: var(--cor-texto);
+}
+
+/* Títulos */
+h1,
+h2 {
+    font-family: "Orbitron", sans-serif;
+}
