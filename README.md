@@ -1,6 +1,8 @@
 # GameVault 🎮
 
-Vitrine de jogos desenvolvida com HTML, CSS e JavaScript puros. O projeto começou como um estudo de Front-end e está evoluindo para uma loja de games simulada, com catálogo dinâmico, carrinho de compras, galeria de mídias e futuras funcionalidades de backend.
+Vitrine de jogos desenvolvida com **HTML, CSS e JavaScript puros**. O projeto começou como um estudo de Front-end e está evoluindo para uma loja de games simulada, com catálogo dinâmico, filtros combinados, carrinho de compras, lista de favoritos e galeria de mídias.
+
+O objetivo é praticar desenvolvimento web, organização de código, manipulação do DOM, armazenamento local e construção de interfaces responsivas.
 
 🔗 **Demo:** https://gabrielrodriguesscm.github.io/GameVault/
 
@@ -10,148 +12,231 @@ Vitrine de jogos desenvolvida com HTML, CSS e JavaScript puros. O projeto começ
 
 ## Funcionalidades
 
+### 🎮 Catálogo e navegação
 - **Catálogo dinâmico:** jogos armazenados em um array de objetos e exibidos automaticamente pelo JavaScript.
 - **Filtro por categoria:** permite visualizar jogos de acordo com seu gênero.
-- **Busca por nome:** filtra os jogos enquanto o usuário digita.
 - **Filtro por preço:** permite visualizar jogos de acordo com um limite de preço.
+- **Busca dinâmica:** pesquisa jogos por nome e gênero enquanto o usuário digita.
+- **Busca sem acentos:** permite encontrar resultados mesmo quando a pesquisa não contém acentuação.
+- **Sugestões de pesquisa:** apresenta até cinco sugestões de jogos durante a digitação.
+- **Navegação por teclado:** permite interagir com as sugestões utilizando as teclas direcionais, Enter e Escape.
 - **Filtros combinados:** categoria, busca e preço funcionam simultaneamente.
-- **Ordenação:** organiza os jogos por menor preço, maior preço ou nome.
-- **Carrinho de compras:** permite adicionar, remover e esvaziar jogos.
-- **Controle de quantidade:** permite aumentar ou diminuir a quantidade de cada jogo.
-- **Cálculo automático:** atualiza subtotais, quantidade de itens e valor total do carrinho.
-- **Persistência de dados:** mantém os itens do carrinho salvos com `localStorage`.
-- **Tratamento de dados:** recupera os dados salvos e trata possíveis erros de armazenamento.
-- **Modal de detalhes:** apresenta informações adicionais sobre cada jogo.
-- **Galeria de mídias:** permite visualizar screenshots e trailers dos jogos.
-- **Navegação pela galeria:** permite avançar e voltar entre as mídias utilizando setas.
-- **Animações e efeitos visuais:** inclui transições entre imagens, zoom nas miniaturas e efeitos nos elementos.
-- **Mensagem de nenhum resultado:** aparece quando nenhum jogo corresponde aos filtros.
-- **Layout responsivo:** adaptado para desktop, tablet e dispositivos móveis.
+- **Ordenação:** organiza os jogos por menor preço, maior preço ou ordem alfabética.
+- **Mensagem de nenhum resultado:** aparece quando nenhum jogo corresponde aos critérios selecionados.
 
-## Tecnologias
+### 🛒 Carrinho de compras
+- Adicionar jogos ao carrinho.
+- Remover jogos individualmente.
+- Aumentar ou diminuir a quantidade de cada jogo.
+- Evitar entradas duplicadas, atualizando a quantidade de itens existentes.
+- Calcular automaticamente subtotais, quantidade de itens e valor total.
+- Esvaziar o carrinho.
+- Salvar os dados utilizando `localStorage`.
+- Validar os dados recuperados e tratar informações inválidas.
 
-- HTML5
-- CSS3 (Grid, Flexbox, Media Queries e animações)
-- JavaScript (DOM, eventos, arrays, funções e manipulação de classes)
-- `localStorage` para persistência local
-- Git e GitHub
-- GitHub Pages para hospedagem
+### ❤️ Lista de favoritos
+- Adicionar e remover jogos dos favoritos.
+- Exibir os jogos favoritos em uma seção própria.
+- Sincronizar os estados dos botões de favoritos.
+- Salvar os favoritos utilizando `localStorage`.
+- Validar os dados armazenados e descartar identificadores inválidos.
+
+### 🖼️ Modal e galeria de mídias
+- Exibir informações detalhadas sobre cada jogo.
+- Apresentar screenshots e trailers.
+- Navegar pela galeria utilizando miniaturas e setas.
+- Interromper a reprodução do trailer ao fechar o modal ou trocar de mídia.
+- Permitir fechamento pelo botão, clique fora e tecla Escape.
+
+### 🎨 Interface e experiência do usuário
+- Layout responsivo para desktop, tablet e dispositivos móveis.
+- Animações e transições visuais.
+- Efeitos de interação nos cards e botões.
+- Estados visuais para elementos interativos.
+- Melhorias de acessibilidade, incluindo rótulos e navegação por teclado.
+- Foco visível nos elementos interativos.
+- Respeito à preferência do usuário por movimento reduzido.
+
+---
+
+## Tecnologias utilizadas
+
+- **HTML5:** estrutura e organização do conteúdo.
+- **CSS3:** estilização, Grid, Flexbox, Media Queries e animações.
+- **JavaScript:** lógica da aplicação, DOM, eventos, arrays e módulos ES.
+- **localStorage:** armazenamento local de carrinho e favoritos.
+- **JSON:** serialização e recuperação dos dados.
+- **Git e GitHub:** versionamento e hospedagem do código.
+- **GitHub Pages:** publicação do projeto.
+
+---
+
+## Organização do código
+
+O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilidade, facilitando a manutenção e a evolução do código.
+
+### JavaScript
+- `script.js`: inicialização e integração dos módulos.
+- `js/jogos.js`: catálogo e informações dos jogos.
+- `js/carrinho.js`: gerenciamento do carrinho.
+- `js/favoritos.js`: gerenciamento da lista de favoritos.
+- `js/busca.js`: pesquisa e sugestões.
+- `js/filtros.js`: filtros por categoria e preço.
+- `js/ordenacao.js`: ordenação do catálogo.
+- `js/renderizacao.js`: criação e atualização dos cards.
+- `js/modal.js`: modal de detalhes e galeria de mídias.
+
+### CSS
+- `styles.css`: arquivo principal de estilos.
+- `css/base.css`: estilos básicos e variáveis.
+- `css/layout.css`: estrutura e organização das seções.
+- `css/components.css`: componentes e controles.
+- `css/cards.css`: estilos dos cards de jogos.
+- `css/search.css`: barra de pesquisa e sugestões.
+- `css/modal.css`: estilos do modal e galeria.
+- `css/responsive.css`: adaptações para diferentes tamanhos de tela.
+
+---
 
 ## O que pratiquei neste projeto
 
 - Selecionar e percorrer elementos do DOM com `querySelector`, `querySelectorAll` e `forEach`.
-- Trabalhar com eventos de clique, digitação e alteração (`click`, `input` e `change`).
+- Trabalhar com eventos de clique, digitação e alteração.
 - Manipular arrays de objetos para armazenar informações dos jogos.
 - Utilizar métodos como `find()`, `some()`, `filter()`, `map()` e `reduce()`.
-- Combinar filtros de categoria, pesquisa e preço.
-- Implementar ordenação de dados sem modificar o array original.
-- Manipular elementos HTML dinamicamente com JavaScript.
-- Criar e controlar modais utilizando JavaScript e CSS.
-- Implementar galerias de imagens e incorporação de vídeos do YouTube.
-- Trabalhar com delegação de eventos.
+- Implementar filtros combinados e ordenação de dados.
+- Normalizar textos para pesquisas sem acentos.
+- Manipular elementos HTML dinamicamente utilizando métodos do DOM.
+- Organizar o código com módulos ES e `import`/`export`.
+- Implementar carrinho de compras e lista de favoritos.
 - Utilizar `localStorage`, `JSON.stringify()` e `JSON.parse()`.
-- Implementar tratamento de erros com `try...catch`.
-- Atualizar quantidades, subtotais e valores automaticamente.
-- Organizar a lógica em funções para evitar duplicação de código.
-- Criar interfaces com CSS Grid e Flexbox.
-- Desenvolver layouts responsivos para diferentes tamanhos de tela.
+- Implementar validação e tratamento de dados persistidos.
+- Trabalhar com delegação de eventos.
+- Criar e controlar modais e galerias de imagens.
+- Incorporar vídeos do YouTube.
+- Melhorar acessibilidade e navegação por teclado.
+- Desenvolver interfaces utilizando CSS Grid e Flexbox.
+- Criar layouts responsivos para diferentes dispositivos.
+- Utilizar Git para versionamento e GitHub para publicação.
 
 ---
 
-## Funcionalidades implementadas
+## Status do desenvolvimento
 
-- [x] Guardar os jogos em um array de objetos e gerar os cards pelo JavaScript.
-- [x] Exibir preços nos cards.
-- [x] Implementar filtros por categoria e busca.
-- [x] Implementar filtro por preço.
-- [x] Implementar filtros combinados.
-- [x] Criar carrinho com adição e remoção de jogos.
-- [x] Calcular automaticamente o total do carrinho.
-- [x] Implementar ordenação por preço e nome.
-- [x] Implementar armazenamento do carrinho com `localStorage`.
-- [x] Implementar recuperação e tratamento de erros dos dados salvos.
-- [x] Implementar controle de quantidade no carrinho (+ e -).
-- [x] Calcular subtotal por jogo.
-- [x] Atualizar o total conforme as quantidades.
-- [x] Personalizar visualmente os controles de ordenação.
-- [x] Criar modal de detalhes dos jogos.
-- [x] Implementar galeria de screenshots e trailers.
-- [x] Implementar navegação pela galeria utilizando setas.
-- [x] Adicionar animações e efeitos visuais na galeria.
-- [x] Implementar layout responsivo.
+### Funcionalidades implementadas
 
-## Funcionalidades pendentes
+- [x] Catálogo dinâmico com array de objetos.
+- [x] Renderização automática dos cards.
+- [x] Exibição de preços e categorias.
+- [x] Filtros por categoria e preço.
+- [x] Combinação de filtros.
+- [x] Busca por nome e gênero.
+- [x] Pesquisa sem acentuação.
+- [x] Sugestões de pesquisa com navegação por teclado.
+- [x] Ordenação por preço e nome.
+- [x] Carrinho de compras.
+- [x] Controle de quantidade.
+- [x] Cálculo de subtotais e total.
+- [x] Persistência do carrinho com `localStorage`.
+- [x] Validação dos dados recuperados do armazenamento.
+- [x] Lista de favoritos.
+- [x] Persistência dos favoritos com `localStorage`.
+- [x] Modal de detalhes dos jogos.
+- [x] Galeria de screenshots e trailers.
+- [x] Navegação pela galeria.
+- [x] Interrupção do trailer ao fechar o modal.
+- [x] Melhorias de acessibilidade.
+- [x] Tratamento seguro da criação de elementos dinâmicos.
+- [x] Layout responsivo.
+- [x] Organização modular do JavaScript e CSS.
+- [x] Melhorias de foco visível e movimento reduzido.
+- [x] Publicação no GitHub Pages.
 
-### Etapa 1 — Experiência do usuário
+### Próximas etapas
 
-- [X] Criar lista de desejos (favoritos).
-- [X] Salvar os jogos favoritos utilizando `localStorage`.
-- [X] Implementar sugestões de jogos ao digitar na busca.
+#### Etapa 1 — Experiência de compra
+- [ ] Desenvolver um checkout simulado.
+- [ ] Criar uma tela de confirmação de compra.
+- [ ] Implementar um histórico de compras simulado.
 
-### Etapa 2 — Sistema de compras
-
-- [ ] Desenvolver checkout simulado.
-- [ ] Criar tela de confirmação de compra.
-- [ ] Implementar histórico de compras simulado.
-
-### Etapa 3 — Backend e banco de dados
-
+#### Etapa 2 — Backend e banco de dados
 - [ ] Estudar os fundamentos de bancos de dados relacionais.
 - [ ] Escolher e configurar um banco de dados.
-- [ ] Criar estrutura de tabelas para jogos, usuários e pedidos.
+- [ ] Criar tabelas para jogos, usuários e pedidos.
 - [ ] Desenvolver uma API para comunicação com o banco de dados.
-- [ ] Integrar o frontend com o backend.
-- [ ] Substituir o armazenamento local por persistência no banco de dados.
+- [ ] Integrar o Front-end com o Back-end.
 - [ ] Implementar cadastro e autenticação de usuários.
-- [ ] Armazenar carrinho e favoritos vinculados aos usuários.
-- [ ] Persistir o histórico de compras.
+- [ ] Vincular carrinho e favoritos aos usuários.
+- [ ] Persistir o histórico de compras no banco de dados.
 
-### Etapa 4 — Finalização e publicação
-
-- [ ] Realizar testes gerais e corrigir possíveis bugs.
-- [ ] Melhorar acessibilidade.
-- [ ] Revisar a responsividade em diferentes dispositivos.
-- [ ] Otimizar o desempenho do site.
-- [ ] Revisar o código e organizar os arquivos.
-- [ ] Atualizar a documentação do projeto.
+#### Etapa 3 — Evolução e otimização
+- [ ] Otimizar o carregamento de imagens e mídias.
+- [ ] Melhorar o desempenho geral da aplicação.
+- [ ] Implementar testes automatizados.
+- [ ] Continuar aprimorando a acessibilidade.
+- [ ] Expandir o catálogo e as funcionalidades da loja.
 
 ---
 
-## Como rodar localmente
+## Como executar localmente
 
-Clone o repositório:
+**1. Clone o repositório:**
 
 ```bash
 git clone https://github.com/Gabrielrodriguesscm/GameVault.git
 ```
 
-Entre na pasta:
+**2. Entre na pasta do projeto:**
 
 ```bash
 cd GameVault
 ```
 
-Abra o arquivo `index.html` no navegador.
+**3. Execute o projeto:**
 
-Se utilizar o VS Code, a extensão **Live Server** permite visualizar as alterações automaticamente.
+Abra a pasta no VS Code e utilize a extensão **Live Server** para visualizar o site no navegador.
+
+Também é possível abrir o `index.html` diretamente, mas o Live Server é recomendado para trabalhar com módulos JavaScript.
+
+---
 
 ## Estrutura do projeto
 
 ```text
 GameVault/
 ├── index.html
-├── styles.css
 ├── script.js
+├── styles.css
+├── css/
+│   ├── base.css
+│   ├── cards.css
+│   ├── components.css
+│   ├── layout.css
+│   ├── modal.css
+│   ├── responsive.css
+│   └── search.css
+├── js/
+│   ├── busca.js
+│   ├── carrinho.js
+│   ├── favoritos.js
+│   ├── filtros.js
+│   ├── jogos.js
+│   ├── modal.js
+│   ├── ordenacao.js
+│   └── renderizacao.js
 └── images/
+    ├── favicon.svg
     ├── principal-games-section/
     ├── games-you-may-like-section/
     ├── games-of-the-moment/
     └── screenshots/
 ```
 
+---
+
 ## Aviso
 
-Projeto sem fins comerciais, desenvolvido para fins de estudo e portfólio. As capas, imagens e os nomes dos jogos pertencem aos seus respectivos proprietários.
+Projeto sem fins comerciais, desenvolvido para fins de estudo e portfólio. As capas, imagens, marcas e os nomes dos jogos pertencem aos seus respectivos proprietários.
 
 ## Autor
 
