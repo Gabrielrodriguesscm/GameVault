@@ -26,6 +26,7 @@ html {
 }
 
 body {
+    min-height: 100vh;
     margin: 0;
     background: radial-gradient(
         circle at top center,
@@ -36,6 +37,15 @@ body {
     background-attachment: fixed;
     font-family: "Inter", sans-serif;
     color: var(--cor-texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Títulos */

@@ -39,7 +39,8 @@ main {
 }
 
 /* Seções */
-section {
+main > section,
+main .games-section {
     text-align: center;
     margin-bottom: 60px;
 }

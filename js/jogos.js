@@ -167,7 +167,7 @@ export const jogos = [
             './images/games-screenshots/forza6/forza6ss1.jpg',
             './images/games-screenshots/forza6/forza6ss2.jpg',
             './images/games-screenshots/forza6/forza6ss3.jpg',
-            './images/games-screenshots/forza6/forza6ss4.jpg'
+            './images/games-screenshots/forza6/forzass4.jpg'
         ],
         trailer: 'oYhaW-Vr4wg',
         descricao: 'Uma experiência de corrida em mundo aberto.',
@@ -186,7 +186,7 @@ export const jogos = [
             './images/games-screenshots/phantomblade/pbss3.webp',
             './images/games-screenshots/phantomblade/pbss4.webp'
         ],
-        trailer: 'qgJB[...]',
+        trailer: 'qgJBFa952mY',
         descricao: 'Uma aventura de ação com combates intensos.',
         generos: 'Ação',
         preco: 199.90

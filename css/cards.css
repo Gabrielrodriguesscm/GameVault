@@ -110,6 +110,10 @@
     pointer-events: auto;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .card-image-container:hover .card-overlay { opacity: 1; pointer-events: auto; }
+}
+
 /* Etiqueta de categoria na imagem */
 .category-tag {
     position: absolute;

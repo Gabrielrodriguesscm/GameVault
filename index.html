@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameVault</title>
 
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+
     <link rel="stylesheet" href="./styles.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,29 +18,29 @@
 </head>
 
 <body>
-    <header>
+    <header id="topo">
         <h1>GameVault</h1>
 
         <div class="search-bar">
-            <input type="text" id="search-input" placeholder="Pesquisar jogos..." autocomplete="off">
+            <input type="search" id="search-input" placeholder="Pesquisar jogos..." autocomplete="off" aria-label="Pesquisar jogos" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false">
 
             <button type="button" id="clear-search" class="clear-search hidden">
                 ✕
             </button>
 
-            <div id="search-suggestions" class="search-suggestions hidden"></div>
+            <ul id="search-suggestions" class="search-suggestions hidden" role="listbox" aria-label="Sugestões de jogos"></ul>
         </div>
 
         <nav>
             <ul>
-                <li><a href="#">Inicio</a></li>
-                <li><a href="#">Jogos</a></li>
-                <li><a href="#">Gêneros</a></li>
+                <li><a href="#topo">Início</a></li>
+                <li><a href="#games">Jogos</a></li>
+                <li><a href="#filtros">Gêneros</a></li>
                 <li><a href="#favorites-section">♡ Favoritos</a></li>
-                <li><a href="#">Sobre</a></li>
+                <li><a href="#sobre">Sobre</a></li>
 
                 <li>
-                    <button id="carrinho-btn" class="cart-button">
+                    <button type="button" id="carrinho-btn" class="cart-button" aria-expanded="false" aria-controls="carrinho-painel">
                         <span class="cart-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -56,7 +58,7 @@
             </ul>
         </nav>
 
-        <section id="carrinho-painel">
+        <aside id="carrinho-painel" aria-label="Carrinho de compras">
 
             <button type="button" id="fechar-carrinho" class="fechar-carrinho" aria-label="Fechar carrinho">
                 &times;
@@ -69,12 +71,12 @@
                 Total: <span id="total-carrinho">R$ 0,00</span>
             </p>
 
-            <button id="limpar-carrinho">
+            <button type="button" id="limpar-carrinho">
                 Esvaziar carrinho
             </button>
 
 
-        </section>
+        </aside>
     </header>
 
     <main>
@@ -90,20 +92,20 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a class="btn btn-primary" href="#">Explorar Jogos</a>
+                    <a class="btn btn-primary" href="#games">Explorar Jogos</a>
                 </div>
             </div>
         </section>
 
-        <div class="catalog-filters">
+        <div id="filtros" class="catalog-filters">
             <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="acao">Ação</button>
-                <button class="filter-btn" data-filter="rpg">RPG</button>
-                <button class="filter-btn" data-filter="fps">FPS</button>
-                <button class="filter-btn" data-filter="corrida">Corrida</button>
-                <button class="filter-btn" data-filter="aventura">Aventura</button>
-                <button class="filter-btn" data-filter="terror">Terror</button>
+                <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                <button type="button" class="filter-btn" data-filter="acao">Ação</button>
+                <button type="button" class="filter-btn" data-filter="rpg">RPG</button>
+                <button type="button" class="filter-btn" data-filter="fps">FPS</button>
+                <button type="button" class="filter-btn" data-filter="corrida">Corrida</button>
+                <button type="button" class="filter-btn" data-filter="aventura">Aventura</button>
+                <button type="button" class="filter-btn" data-filter="terror">Terror</button>
             </div>
 
             <div class="price-filter">
@@ -161,31 +163,31 @@
         </div>
     </main>
 
-    <footer>
+    <footer id="sobre">
         <p>&copy; 2026 GameVault. Todos os direitos reservados.</p>
     </footer>
 
-    <div id="game-modal" class="game-modal hidden">
+    <div id="game-modal" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nome" aria-describedby="modal-descricao" aria-hidden="true" tabindex="-1">
         <div class="game-modal-content">
 
-            <button id="fechar-modal" class="close-modal">
+            <button type="button" id="fechar-modal" class="close-modal" aria-label="Fechar detalhes do jogo">
                 &times;
             </button>
 
             <div class="modal-media">
                 <div class="modal-viewer">
 
-                    <button id="galeria-anterior" class="galeria-seta anterior">
+                    <button type="button" id="galeria-anterior" class="galeria-seta anterior" aria-label="Mídia anterior">
                         &#10094;
                     </button>
 
-                    <button id="galeria-proxima" class="galeria-seta proxima">
+                    <button type="button" id="galeria-proxima" class="galeria-seta proxima" aria-label="Próxima mídia">
                         &#10095;
                     </button>
 
                     <img id="modal-capa" src="" alt="">
 
-                    <iframe id="modal-trailer" class="hidden" src="" title="Trailer do jogo" allowfullscreen>
+                    <iframe id="modal-trailer" class="hidden" src="" title="Trailer do jogo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen>
                     </iframe>
 
                 </div>
@@ -205,7 +207,7 @@
 
                 <h3 id="modal-preco"></h3>
 
-                <button id="modal-adicionar">
+                <button type="button" id="modal-adicionar">
                     Adicionar ao carrinho
                 </button>
             </div>

@@ -1,15 +1,9 @@
-
 let grades = {};
 let obterJogos = () => [];
 let obterFavoritos = () => [];
 let alternarFavorito;
 let formatarPreco;
 let aplicarFiltro;
-
-
-// ==========================================
-// CONFIGURAÇÃO DO MÓDULO
-// ==========================================
 
 export function configurarRenderizacao(config) {
     grades = config.grades;
@@ -20,85 +14,60 @@ export function configurarRenderizacao(config) {
     aplicarFiltro = config.aplicarFiltro;
 }
 
-
-// ==========================================
-// RENDERIZAR CARDS DOS JOGOS
-// ==========================================
+function criarCard(jogo, estaFavoritado) {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    card.dataset.id = jogo.id;
+    card.dataset.category = jogo.categoria;
+    const media = document.createElement('div');
+    media.className = 'card-image-container';
+    const imagem = document.createElement('img');
+    imagem.src = jogo.capa;
+    imagem.alt = `Capa de ${jogo.nome}`;
+    const favorito = document.createElement('button');
+    favorito.type = 'button';
+    favorito.className = `btn-favorito${estaFavoritado ? ' ativo' : ''}`;
+    favorito.dataset.id = jogo.id;
+    favorito.setAttribute('aria-label', estaFavoritado ? `Remover ${jogo.nome} dos favoritos` : `Adicionar ${jogo.nome} aos favoritos`);
+    favorito.setAttribute('aria-pressed', String(estaFavoritado));
+    favorito.textContent = estaFavoritado ? '♥' : '♡';
+    favorito.addEventListener('click', event => {
+        event.stopPropagation();
+        alternarFavorito(jogo.id);
+    });
+    const overlay = document.createElement('div');
+    overlay.className = 'card-overlay';
+    const descricao = document.createElement('p');
+    descricao.textContent = jogo.descricao;
+    overlay.append(descricao);
+    media.append(imagem, favorito, overlay);
+    const nome = document.createElement('h3');
+    nome.textContent = jogo.nome;
+    const generos = document.createElement('span');
+    generos.className = 'game-category';
+    generos.textContent = jogo.generos;
+    const preco = document.createElement('span');
+    preco.className = 'game-price';
+    preco.textContent = formatarPreco(jogo.preco);
+    const adicionar = document.createElement('button');
+    adicionar.type = 'button';
+    adicionar.className = 'btn-add-to-cart';
+    adicionar.dataset.id = jogo.id;
+    adicionar.textContent = 'Adicionar ao Carrinho';
+    card.append(media, nome, generos, preco, adicionar);
+    return card;
+}
 
 export function renderJogos() {
-
-    // Limpar as grades antes de renderizar
-    Object.values(grades).forEach(function (grade) {
-        grade.innerHTML = '';
-    });
-
-    // Recuperar listas uma única vez
-    const listaJogos = obterJogos();
+    Object.values(grades).forEach(grade => grade?.replaceChildren());
     const listaFavoritos = obterFavoritos();
-
-    // Criar os cards
-    listaJogos.forEach(function (jogo) {
-
-        const card = document.createElement('div');
-
-        // Configurações do card
-        card.classList.add('game-card');
-        card.dataset.id = jogo.id;
-        card.dataset.category = jogo.categoria;
-
-        // Verificar se o jogo está favoritado
-        const estaFavoritado = listaFavoritos.includes(jogo.id);
-
-        // Estrutura HTML do card
-        card.innerHTML = `
-            <div class="card-image-container">
-
-                <img src="${jogo.capa}" alt="${jogo.nome}">
-
-                <button
-                    class="btn-favorito ${estaFavoritado ? 'ativo' : ''}"
-                    data-id="${jogo.id}"
-                    type="button"
-                >
-                    ${estaFavoritado ? '♥' : '♡'}
-                </button>
-
-                <div class="card-overlay">
-                    <p>${jogo.descricao}</p>
-                </div>
-
-            </div>
-
-            <h3>${jogo.nome}</h3>
-
-            <span class="game-category">
-                ${jogo.generos}
-            </span>
-
-            <span class="game-price">
-                ${formatarPreco(jogo.preco)}
-            </span>
-
-            <button
-                class="btn-add-to-cart"
-                data-id="${jogo.id}"
-            >
-                Adicionar ao Carrinho
-            </button>
-        `;
-
-        // Evento do botão de favoritos
-        const botaoFavorito = card.querySelector('.btn-favorito');
-
-        botaoFavorito.addEventListener('click', function (event) {
-            event.stopPropagation();
-            alternarFavorito(jogo.id);
-        });
-
-        // Adicionar card à grade correspondente
-        grades[jogo.secao].appendChild(card);
+    obterJogos().forEach(jogo => {
+        const grade = grades[jogo.secao];
+        if (!grade) {
+            console.warn(`Seção inválida para o jogo ${jogo.id}: ${jogo.secao}`);
+            return;
+        }
+        grade.append(criarCard(jogo, listaFavoritos.includes(jogo.id)));
     });
-
-    // Aplicar filtros após renderizar
     aplicarFiltro();
 }

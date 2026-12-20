@@ -273,6 +273,7 @@ carrinhoButton.addEventListener('click', function (event) {
     event.stopPropagation();
 
     carrinhoPainel.classList.toggle('ativo');
+    carrinhoButton.setAttribute('aria-expanded', String(carrinhoPainel.classList.contains('ativo')));
 });
 
 // Fechar pelo botão X
@@ -280,6 +281,7 @@ fecharCarrinhoButton.addEventListener('click', function (event) {
     event.stopPropagation();
 
     carrinhoPainel.classList.remove('ativo');
+    carrinhoButton.setAttribute('aria-expanded', 'false');
 });
 
 // Impedir fechamento ao clicar dentro do painel
@@ -294,6 +296,7 @@ document.addEventListener('click', function (event) {
 
     if (!clicouNoPainel && !clicouNoBotao) {
         carrinhoPainel.classList.remove('ativo');
+        carrinhoButton.setAttribute('aria-expanded', 'false');
     }
 });
 
@@ -301,6 +304,7 @@ document.addEventListener('click', function (event) {
 document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
         carrinhoPainel.classList.remove('ativo');
+        carrinhoButton.setAttribute('aria-expanded', 'false');
     }
 });
 
@@ -354,21 +358,22 @@ function aplicarFiltro() {
     const gameCards = document.querySelectorAll('#games .game-card');
 
     gameCards.forEach(function (card) {
-        const nome = card.querySelector('h3').textContent.toLowerCase();
+        const normalizarTexto = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+        const nome = normalizarTexto(card.querySelector('h3')?.textContent || '');
+        const jogo = jogos.find(function (jogo) {
+            return jogo.id === card.dataset.id;
+        });
 
         const categoriaBate =
             categoryActive === 'all' ||
             card.dataset.category === categoryActive;
 
-        const nomeBate = nome.includes(searchText);
-
-        const jogo = jogos.find(function (jogo) {
-            return jogo.id === card.dataset.id;
-        });
+        const termoBusca = normalizarTexto(searchText);
+        const nomeBate = !termoBusca || nome.includes(termoBusca) || normalizarTexto(jogo?.generos || '').includes(termoBusca);
 
         const precoBate = jogo && jogo.preco <= priceLimit;
 
-        if (nomeBate && categoriaBate && precoBate) {
+        if (jogo && nomeBate && categoriaBate && precoBate) {
             card.classList.remove('hidden');
             visiveis++;
         } else {

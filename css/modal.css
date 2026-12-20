@@ -103,6 +103,11 @@
     transition: 0.3s ease;
 }
 
+.modal-galeria button.modal-thumbnail {
+    padding: 0;
+    background: transparent;
+}
+
 .modal-galeria img:hover {
     opacity: 1;
 }

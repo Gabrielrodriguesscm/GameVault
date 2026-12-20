@@ -56,7 +56,8 @@
     }
 
     /* Seções */
-    section {
+    main > section,
+    main .games-section {
         margin-bottom: 40px;
     }
 
@@ -167,9 +168,7 @@
     }
 
     /* Carrinho */
-    #carrinho-painel {
-        right: 10px;
-    }
+    #carrinho-painel { right: -100%; }
 }
 
 /* Dispositivos sem mouse, como celulares e tablets */
@@ -214,6 +213,16 @@
         z-index: 10000;
         padding: 8px;
     }
+}
+
+@media (max-width: 374px) {
+    .compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .game-card { padding: 10px; }
+    .game-card h3 { font-size: 15px; overflow-wrap: anywhere; }
+    .btn-add-to-cart { padding: 8px 12px; }
+    #carrinho-painel { padding: 18px 12px; }
+    .game-modal { padding: 8px; }
+    .game-modal-content { padding: 42px 12px 18px; }
 }
 
 
