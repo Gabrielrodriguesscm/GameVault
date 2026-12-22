@@ -6,6 +6,7 @@
 import { jogos } from './js/jogos.js';
 
 import {
+    carrinho,
     configurarCarrinho,
     adicionarAoCarrinho,
     removerDoCarrinho,
@@ -72,6 +73,7 @@ const limparCarrinhoButton = document.querySelector('#limpar-carrinho');
 const contadorCarrinho = document.querySelector('#contador-carrinho');
 const contadorCarrinhoPainel = document.querySelector('#contador-carrinho-painel');
 const totalCarrinho = document.querySelector('#total-carrinho');
+const finalizarCompraButton = document.querySelector('#finalizar-compra');
 
 // Favoritos
 const favoritesGrid = document.querySelector('#favorites-grid');
@@ -331,8 +333,21 @@ carrinhoList.addEventListener('click', function (event) {
 });
 
 
+
 // Esvaziar carrinho
 limparCarrinhoButton.addEventListener('click', limparCarrinhoModulo);
+
+
+
+finalizarCompraButton.addEventListener('click', () => {
+
+    if (carrinho.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+    }
+
+    window.location.href = './checkout.html';
+});
 
 
 // ==========================================
@@ -352,17 +367,34 @@ botaoExplorar.addEventListener('click', function (event) {
 // APLICAR FILTROS NOS JOGOS
 // ==========================================
 
+function normalizarTexto(texto) {
+    return texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase('pt-BR');
+}
+
+const jogosPorId = new Map(
+    jogos.map(jogo => [jogo.id, jogo])
+);
+
 function aplicarFiltro() {
     let visiveis = 0;
-
+    
+    const termoBusca = normalizarTexto(searchText);
+    
     const gameCards = document.querySelectorAll('#games .game-card');
 
+    
+
+
+
     gameCards.forEach(function (card) {
-        const normalizarTexto = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+
         const nome = normalizarTexto(card.querySelector('h3')?.textContent || '');
-        const jogo = jogos.find(function (jogo) {
-            return jogo.id === card.dataset.id;
-        });
+       
+
+        const jogo = jogosPorId.get(card.dataset.id);
 
         const categoriaBate =
             categoryActive === 'all' ||

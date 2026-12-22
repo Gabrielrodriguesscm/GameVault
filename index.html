@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameVault</title>
 
-    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+    <link rel="icon" type="image/png" href="./images/logo/favicon.png">
 
     <link rel="stylesheet" href="./styles.css">
 
@@ -19,16 +19,21 @@
 
 <body>
     <header id="topo">
-        <h1>GameVault</h1>
+        <a href="./index.html" class="logo">
+            <img src="./images/logo/logo-GameVault-horizontal.png" alt="GameVault - Página inicial">
+        </a>
 
         <div class="search-bar">
-            <input type="search" id="search-input" placeholder="Pesquisar jogos..." autocomplete="off" aria-label="Pesquisar jogos" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false">
+            <input type="search" id="search-input" placeholder="Pesquisar jogos..." autocomplete="off" role="combobox"
+                aria-label="Pesquisar jogos" aria-autocomplete="list" aria-controls="search-suggestions"
+                aria-expanded="false">
 
             <button type="button" id="clear-search" class="clear-search hidden">
                 ✕
             </button>
 
-            <ul id="search-suggestions" class="search-suggestions hidden" role="listbox" aria-label="Sugestões de jogos"></ul>
+            <ul id="search-suggestions" class="search-suggestions hidden" role="listbox"
+                aria-label="Sugestões de jogos"></ul>
         </div>
 
         <nav>
@@ -40,7 +45,8 @@
                 <li><a href="#sobre">Sobre</a></li>
 
                 <li>
-                    <button type="button" id="carrinho-btn" class="cart-button" aria-expanded="false" aria-controls="carrinho-painel">
+                    <button type="button" id="carrinho-btn" class="cart-button" aria-expanded="false"
+                        aria-controls="carrinho-painel">
                         <span class="cart-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -73,6 +79,10 @@
 
             <button type="button" id="limpar-carrinho">
                 Esvaziar carrinho
+            </button>
+
+            <button type="button" id="finalizar-compra">
+                Finalizar compra
             </button>
 
 
@@ -167,7 +177,8 @@
         <p>&copy; 2026 GameVault. Todos os direitos reservados.</p>
     </footer>
 
-    <div id="game-modal" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nome" aria-describedby="modal-descricao" aria-hidden="true" tabindex="-1">
+    <div id="game-modal" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nome"
+        aria-describedby="modal-descricao" aria-hidden="true" tabindex="-1">
         <div class="game-modal-content">
 
             <button type="button" id="fechar-modal" class="close-modal" aria-label="Fechar detalhes do jogo">
@@ -177,7 +188,8 @@
             <div class="modal-media">
                 <div class="modal-viewer">
 
-                    <button type="button" id="galeria-anterior" class="galeria-seta anterior" aria-label="Mídia anterior">
+                    <button type="button" id="galeria-anterior" class="galeria-seta anterior"
+                        aria-label="Mídia anterior">
                         &#10094;
                     </button>
 
@@ -187,7 +199,8 @@
 
                     <img id="modal-capa" src="" alt="">
 
-                    <iframe id="modal-trailer" class="hidden" src="" title="Trailer do jogo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen>
+                    <iframe id="modal-trailer" class="hidden" src="" title="Trailer do jogo"
+                        allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen>
                     </iframe>
 
                 </div>

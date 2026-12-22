@@ -300,3 +300,47 @@
     }
 }
 
+
+/* =================================
+   RESPONSIVIDADE DO CHECKOUT
+================================= */
+
+@media (max-width: 600px) {
+
+    #checkout {
+        padding: 15px;
+    }
+
+    .checkout-item {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .checkout-imagem {
+        width: 85px;
+        height: 115px;
+    }
+
+    .checkout-informacoes h3 {
+        font-size: 16px;
+    }
+
+    .checkout-informacoes p {
+        font-size: 13px;
+    }
+
+    #checkout-resumo {
+        padding: 18px;
+    }
+
+    #confirmar-compra {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo img {
+        width: 190px;
+        height: 65px;
+    }
+}

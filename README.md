@@ -48,6 +48,14 @@ O objetivo é praticar desenvolvimento web, organização de código, manipulaç
 - Interromper a reprodução do trailer ao fechar o modal ou trocar de mídia.
 - Permitir fechamento pelo botão, clique fora e tecla Escape.
 
+### 💳 Checkout
+- Exibir os jogos adicionados ao carrinho.
+- Apresentar quantidades e valores dos produtos.
+- Calcular o subtotal e o total da compra.
+- Validar os dados do carrinho antes da confirmação.
+- Simular a confirmação do pedido.
+- Limpar o carrinho após a confirmação.
+
 ### 🎨 Interface e experiência do usuário
 - Layout responsivo para desktop, tablet e dispositivos móveis.
 - Animações e transições visuais.
@@ -85,6 +93,7 @@ O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilid
 - `js/ordenacao.js`: ordenação do catálogo.
 - `js/renderizacao.js`: criação e atualização dos cards.
 - `js/modal.js`: modal de detalhes e galeria de mídias.
+- `js/checkout.js`: gerenciamento da tela de checkout.
 
 ### CSS
 - `styles.css`: arquivo principal de estilos.
@@ -93,6 +102,7 @@ O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilid
 - `css/components.css`: componentes e controles.
 - `css/cards.css`: estilos dos cards de jogos.
 - `css/search.css`: barra de pesquisa e sugestões.
+- `css/cart.css`: estilos do carrinho.
 - `css/modal.css`: estilos do modal e galeria.
 - `css/responsive.css`: adaptações para diferentes tamanhos de tela.
 
@@ -150,24 +160,29 @@ O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilid
 - [x] Layout responsivo.
 - [x] Organização modular do JavaScript e CSS.
 - [x] Melhorias de foco visível e movimento reduzido.
+- [x] Checkout simulado.
+- [x] Tela de confirmação de compra.
 - [x] Publicação no GitHub Pages.
 
 ### Próximas etapas
 
-#### Etapa 1 — Experiência de compra
-- [ ] Desenvolver um checkout simulado.
-- [ ] Criar uma tela de confirmação de compra.
-- [ ] Implementar um histórico de compras simulado.
-
-#### Etapa 2 — Backend e banco de dados
+#### Etapa 1 — Banco de dados e fundamentos
 - [ ] Estudar os fundamentos de bancos de dados relacionais.
-- [ ] Escolher e configurar um banco de dados.
-- [ ] Criar tabelas para jogos, usuários e pedidos.
+- [ ] Aprender SQL e operações CRUD.
+- [ ] Escolher e configurar o PostgreSQL.
+- [ ] Planejar a estrutura e os relacionamentos das tabelas.
+- [ ] Criar tabelas para usuários, jogos, pedidos e itens dos pedidos.
+
+#### Etapa 2 — Backend e integração
+- [ ] Estudar os fundamentos de desenvolvimento Back-end.
+- [ ] Escolher e configurar uma tecnologia para o servidor.
 - [ ] Desenvolver uma API para comunicação com o banco de dados.
 - [ ] Integrar o Front-end com o Back-end.
 - [ ] Implementar cadastro e autenticação de usuários.
 - [ ] Vincular carrinho e favoritos aos usuários.
-- [ ] Persistir o histórico de compras no banco de dados.
+- [ ] Adaptar o checkout para registrar pedidos no banco de dados.
+- [ ] Implementar o histórico de compras persistente.
+- [ ] Exibir pedidos anteriores, datas, jogos, quantidades e valores.
 
 #### Etapa 3 — Evolução e otimização
 - [ ] Otimizar o carregamento de imagens e mídias.
@@ -205,6 +220,7 @@ Também é possível abrir o `index.html` diretamente, mas o Live Server é reco
 ```text
 GameVault/
 ├── index.html
+├── checkout.html
 ├── script.js
 ├── styles.css
 ├── css/
@@ -214,7 +230,8 @@ GameVault/
 │   ├── layout.css
 │   ├── modal.css
 │   ├── responsive.css
-│   └── search.css
+│   ├── search.css
+│   └── cart.css
 ├── js/
 │   ├── busca.js
 │   ├── carrinho.js
@@ -223,7 +240,8 @@ GameVault/
 │   ├── jogos.js
 │   ├── modal.js
 │   ├── ordenacao.js
-│   └── renderizacao.js
+│   ├── renderizacao.js
+│   └── checkout.js
 └── images/
     ├── favicon.svg
     ├── principal-games-section/

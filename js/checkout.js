@@ -1,0 +1,170 @@
+
+/* =================================
+   GAMEVAULT - CHECKOUT
+================================= */
+
+// 1. RECUPERA OS DADOS DO CARRINHO
+
+import { carrinho, limparCarrinho } from './carrinho.js';
+
+
+// 2. SELECIONA OS ELEMENTOS DO HTML
+
+const checkoutItens = document.querySelector('#checkout-itens');
+const checkoutSubtotal = document.querySelector('#checkout-subtotal');
+const checkoutTotal = document.querySelector('#checkout-total');
+const confirmarCompraButton = document.querySelector('#confirmar-compra');
+const checkoutResumo = document.querySelector('#checkout-resumo');
+
+
+// 3. CONTROLA A CONFIRMAÇÃO DO PEDIDO
+
+let pedidoConfirmado = false;
+
+
+// 4. FORMATA OS PREÇOS
+
+const formatarPreco = valor => {
+    return valor.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+};
+
+
+// 5. VALIDA OS PRODUTOS DO CARRINHO
+
+function validarCarrinho() {
+    return carrinho.every(jogo =>
+        jogo.id &&
+        jogo.nome &&
+        Number.isFinite(jogo.preco) &&
+        jogo.preco >= 0 &&
+        Number.isInteger(jogo.quantidade) &&
+        jogo.quantidade > 0
+    );
+}
+
+
+// 6. CALCULA O TOTAL DA COMPRA
+
+function calcularTotal() {
+    return carrinho.reduce(
+        (soma, jogo) => soma + jogo.preco * jogo.quantidade,
+        0
+    );
+}
+
+
+// 7. EXIBE OS JOGOS NO CHECKOUT
+
+function renderizarCheckout() {
+
+    carrinho.forEach(jogo => {
+
+        // Cria o cartão
+        const item = document.createElement('div');
+        item.classList.add('checkout-item');
+
+        // Cria a imagem
+        const imagem = document.createElement('img');
+        imagem.src = jogo.capa;
+        imagem.alt = `Capa de ${jogo.nome}`;
+        imagem.classList.add('checkout-imagem');
+
+        // Cria as informações
+        const informacoes = document.createElement('div');
+        informacoes.classList.add('checkout-informacoes');
+
+        const nome = document.createElement('h3');
+        nome.textContent = jogo.nome;
+
+        const preco = document.createElement('p');
+        preco.textContent = formatarPreco(jogo.preco);
+
+        const quantidade = document.createElement('p');
+        quantidade.textContent = `Quantidade: ${jogo.quantidade}`;
+
+        // Organiza o cartão
+        informacoes.append(nome, preco, quantidade);
+        item.append(imagem, informacoes);
+
+        checkoutItens.append(item);
+    });
+}
+
+
+// 8. INICIALIZA O CHECKOUT
+
+function iniciarCheckout() {
+
+    // Verifica se o carrinho está vazio
+    if (carrinho.length === 0) {
+
+        checkoutItens.textContent =
+            'Seu carrinho está vazio! Volte à loja para escolher seus jogos.';
+
+        confirmarCompraButton.disabled = true;
+        return;
+    }
+
+    // Verifica se os produtos são válidos
+    if (!validarCarrinho()) {
+
+        checkoutItens.textContent =
+            'Existem produtos inválidos no carrinho.';
+
+        confirmarCompraButton.disabled = true;
+        return;
+    }
+
+    // Calcula e exibe os valores
+    const total = calcularTotal();
+
+    checkoutSubtotal.textContent = formatarPreco(total);
+    checkoutTotal.textContent = formatarPreco(total);
+
+    // Exibe os jogos
+    renderizarCheckout();
+}
+
+
+// 9. CONFIRMA O PEDIDO
+
+function confirmarPedido() {
+
+    // Impede confirmações duplicadas
+    if (pedidoConfirmado) {
+        return;
+    }
+
+    if (carrinho.length === 0 || !validarCarrinho()) {
+    return;
+}
+
+    pedidoConfirmado = true;
+
+    // Remove o carrinho salvo
+    limparCarrinho();
+
+    // Oculta o resumo e o botão
+    checkoutResumo.style.display = 'none';
+    confirmarCompraButton.style.display = 'none';
+
+    // Exibe a mensagem de sucesso
+    checkoutItens.innerHTML = `
+        <h2>Pedido confirmado!</h2>
+        <p>Obrigado pela sua compra na GameVault!</p>
+        <a href="./index.html">Voltar à loja</a>
+    `;
+}
+
+
+// 10. CONFIGURA OS EVENTOS
+
+confirmarCompraButton.addEventListener('click', confirmarPedido);
+
+
+// 11. EXECUTA O CHECKOUT
+
+iniciarCheckout();

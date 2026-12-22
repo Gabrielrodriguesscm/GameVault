@@ -40,6 +40,7 @@ function mostrarSugestoes() {
     const { searchSuggestions } = elementos;
     searchSuggestions.replaceChildren();
     sugestaoSelecionada = -1;
+    elementos.searchBar.removeAttribute('aria-activedescendant');
     if (!searchText) {
         searchSuggestions.classList.add('hidden');
         elementos.searchBar.setAttribute('aria-expanded', 'false');

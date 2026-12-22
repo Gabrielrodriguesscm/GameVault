@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra | GameVault</title>
+    <link rel="icon" type="image/png" href="./images/logo/favicon.png">
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="checkout-header">
+        <a href="./index.html" class="logo">
+            <img src="./images/logo/logo-GameVault-horizontal.png" alt="GameVault - Página inicial">
+        </a>
+
+        <a href="./index.html" class="btn-voltar-loja">
+            ← Voltar à loja
+        </a>
+    </header>
+
+    <main>
+        <section id="checkout">
+            <h2>Finalizar compra</h2>
+
+            <div id="checkout-itens">
+                <!-- Os jogos serão inseridos pelo JavaScript -->
+            </div>
+
+            <div id="checkout-resumo">
+                <h3>Resumo do pedido</h3>
+
+                <p>Subtotal: <span id="checkout-subtotal">R$ 0,00</span></p>
+
+                <p>Total: <span id="checkout-total">R$ 0,00</span></p>
+            </div>
+
+            <button type="button" id="confirmar-compra">
+                Confirmar pedido
+            </button>
+        </section>
+    </main>
+
+    <script type="module" src="./js/checkout.js"></script>
+
+</body>
+
+</html>
