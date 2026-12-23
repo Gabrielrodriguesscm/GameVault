@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste da API GameVault</title>
+</head>
+<body>
+
+    <h1>Catálogo recebido do backend</h1>
+    <ul id="lista-jogos"></ul>
+
+    <script>
+        async function buscarJogos() {
+            const resposta = await fetch('http://localhost:3000/jogos');
+
+            console.log(resposta);
+
+            const jogos = await resposta.json();
+
+            console.log(jogos);
+
+            const lista = document.querySelector('#lista-jogos');
+
+
+
+            jogos.forEach(jogo => {
+                const item = document.createElement('li');
+
+                item.textContent = `${jogo.nome} - R$ ${jogo.preco}`;
+
+                lista.append(item);
+            });
+        }
+
+        buscarJogos();
+    </script>
+
+</body>
+</html>

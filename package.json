@@ -1,0 +1,25 @@
+{
+  "name": "gamevault",
+  "version": "1.0.0",
+  "description": "Vitrine de jogos desenvolvida com **HTML, CSS e JavaScript puros**. O projeto começou como um estudo de Front-end e está evoluindo para uma loja de games simulada, com catálogo dinâmico, filtros combinados, carrinho de compras, lista de favoritos e galeria de mídias.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gabrielrodriguesscm/gamevault.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Gabrielrodriguesscm/gamevault/issues"
+  },
+  "homepage": "https://github.com/Gabrielrodriguesscm/gamevault#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
