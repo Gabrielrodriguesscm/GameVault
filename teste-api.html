@@ -1,41 +1,160 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teste da API GameVault</title>
 </head>
+
 <body>
 
     <h1>Catálogo recebido do backend</h1>
+    <h2>Gerenciar jogos</h2>
+
+    <button id="buscar-jogos">Buscar jogos</button>
+    <button id="cadastrar-jogo">Cadastrar Hollow Knight</button>
+    <button id="atualizar-jogo">Atualizar Hollow Knight</button>
+    <button id="excluir-jogo">Excluir Hollow Knight</button>
+
     <ul id="lista-jogos"></ul>
 
     <script>
+
+        // BUSCAR JOGOS - GET
         async function buscarJogos() {
-            const resposta = await fetch('http://localhost:3000/jogos');
+            try {
+                const resposta = await fetch('http://localhost:3000/jogos');
 
-            console.log(resposta);
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível buscar os jogos.');
+                }
 
-            const jogos = await resposta.json();
+                const jogos = await resposta.json();
 
-            console.log(jogos);
+                const lista = document.querySelector('#lista-jogos');
 
-            const lista = document.querySelector('#lista-jogos');
+                lista.innerHTML = '';
 
+                jogos.forEach(jogo => {
+                    const item = document.createElement('li');
 
+                    item.textContent = `${jogo.nome} | Categoria: ${jogo.categoria} | R$ ${jogo.preco}`;
 
-            jogos.forEach(jogo => {
-                const item = document.createElement('li');
+                    lista.append(item);
+                });
 
-                item.textContent = `${jogo.nome} - R$ ${jogo.preco}`;
+                console.log('Catálogo atualizado!');
 
-                lista.append(item);
-            });
+            } catch (erro) {
+                console.error('Erro ao buscar jogos:', erro);
+            }
         }
 
-        buscarJogos();
+
+        // CADASTRAR JOGO - POST
+        async function cadastrarJogo() {
+            try {
+                const resposta = await fetch('http://localhost:3000/jogos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        id: 'hollow-knight',
+                        nome: 'Hollow Knight',
+                        preco: 46.99,
+                        categoria: 'Metroidvania'
+                    })
+                });
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível cadastrar o jogo.');
+                }
+
+                const novoJogo = await resposta.json();
+
+                console.log('Jogo cadastrado:', novoJogo);
+
+                await buscarJogos();
+
+            } catch (erro) {
+                console.error('Erro ao cadastrar jogo:', erro);
+            }
+        }
+
+
+        // ATUALIZAR JOGO - PUT
+        async function atualizarJogo() {
+            try {
+                const resposta = await fetch('http://localhost:3000/jogos/hollow-knight', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        id: 'hollow-knight',
+                        nome: 'Hollow Knight',
+                        preco: 39.99,
+                        categoria: 'Metroidvania'
+                    })
+                });
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível atualizar o jogo.');
+                }
+
+                const jogoAtualizado = await resposta.json();
+
+                console.log('Jogo atualizado:', jogoAtualizado);
+
+                await buscarJogos();
+
+            } catch (erro) {
+                console.error('Erro ao atualizar jogo:', erro);
+            }
+        }
+
+
+        // EXCLUIR JOGO - DELETE
+        async function excluirJogo() {
+            try {
+                const resposta = await fetch('http://localhost:3000/jogos/hollow-knight', {
+                    method: 'DELETE'
+                });
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível excluir o jogo.');
+                }
+
+                const resultado = await resposta.json();
+
+                console.log('Resultado da exclusão:', resultado);
+
+                await buscarJogos();
+
+            } catch (erro) {
+                console.error('Erro ao excluir jogo:', erro);
+            }
+        }
+
+
+        // CONECTANDO OS BOTÕES ÀS FUNÇÕES
+        document.querySelector('#buscar-jogos')
+            .addEventListener('click', buscarJogos);
+
+        document.querySelector('#cadastrar-jogo')
+            .addEventListener('click', cadastrarJogo);
+
+        document.querySelector('#atualizar-jogo')
+            .addEventListener('click', atualizarJogo);
+
+        document.querySelector('#excluir-jogo')
+            .addEventListener('click', excluirJogo);
+
     </script>
 
 </body>
+
 </html>
