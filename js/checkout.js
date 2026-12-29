@@ -131,7 +131,7 @@ function iniciarCheckout() {
 
 // 9. CONFIRMA O PEDIDO
 
-function confirmarPedido() {
+async function confirmarPedido() {
 
     // Impede confirmações duplicadas
     if (pedidoConfirmado) {
@@ -139,24 +139,63 @@ function confirmarPedido() {
     }
 
     if (carrinho.length === 0 || !validarCarrinho()) {
-    return;
-}
+        return;
+    }
 
-    pedidoConfirmado = true;
+    // Evita vários cliques durante o envio
+    confirmarCompraButton.disabled = true;
+    confirmarCompraButton.textContent = 'Processando pedido...';
 
-    // Remove o carrinho salvo
-    limparCarrinho();
+    try {
+        // Prepara os itens para enviar ao backend
+        const itens = carrinho.map(jogo => ({
+            jogo_id: jogo.id,
+            quantidade: jogo.quantidade
+        }));
 
-    // Oculta o resumo e o botão
-    checkoutResumo.style.display = 'none';
-    confirmarCompraButton.style.display = 'none';
+        // Envia o pedido para a API
+        const resposta = await fetch('http://localhost:3000/pedidos', {
+            method: 'POST',
 
-    // Exibe a mensagem de sucesso
-    checkoutItens.innerHTML = `
-        <h2>Pedido confirmado!</h2>
-        <p>Obrigado pela sua compra na GameVault!</p>
-        <a href="./index.html">Voltar à loja</a>
-    `;
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({ itens })
+        });
+
+        const dados = await resposta.json();
+
+        // Verifica se o backend retornou algum erro
+        if (!resposta.ok) {
+            throw new Error(
+                dados.mensagem || 'Não foi possível finalizar o pedido.'
+            );
+        }
+
+        // Só limpa o carrinho depois da confirmação do backend
+        pedidoConfirmado = true;
+        limparCarrinho();
+
+        checkoutResumo.style.display = 'none';
+        confirmarCompraButton.style.display = 'none';
+
+        checkoutItens.innerHTML = `
+            <h2>Pedido confirmado!</h2>
+            <p>${dados.mensagem}</p>
+            <p>Número do pedido: ${dados.pedido.id}</p>
+            <p>Valor total: ${formatarPreco(Number(dados.pedido.valor_total))}</p>
+            <a href="./index.html">Voltar à loja</a>
+        `;
+
+    } catch (erro) {
+        console.error('Erro ao finalizar pedido:', erro);
+
+        alert(erro.message || 'Erro de comunicação com o servidor.');
+
+        confirmarCompraButton.disabled = false;
+        confirmarCompraButton.textContent = 'Confirmar compra';
+    }
 }
 
 

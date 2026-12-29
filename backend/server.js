@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import pool from './database.js';
 
 const app = express();
 
@@ -7,39 +8,33 @@ app.use(express.json());
 
 app.use(cors());
 
-const jogos = [
-    {
-        id: 'p5r',
-        nome: 'Persona 5 Royal',
-        preco: 249.90,
-        categoria: 'RPG'
-    },
-    {
-        id: 'dmc5',
-        nome: 'Devil May Cry 5',
-        preco: 129.90,
-        categoria: 'Ação'
-    },
-    {
-        id: 'elden-ring',
-        nome: 'Elden Ring',
-        preco: 199.90,
-        categoria: 'RPG'
-    }
-];
+
 
 app.get('/', (req, res) => {
     res.send('Servidor GameVault funcionando!');
 });
 
-app.get('/jogos', (req, res) => {
-    res.json(jogos);
+app.get('/jogos', async (req, res) => {
+    try {
+        const resultado = await pool.query(
+            'SELECT * FROM jogos ORDER BY nome'
+        );
+
+        res.json(resultado.rows);
+
+    } catch (erro) {
+        console.error('Erro ao buscar jogos:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao buscar jogos no banco de dados.'
+        });
+    }
 });
 
-app.post('/jogos', (req, res) => {
+app.post('/jogos', async (req, res) => {
     const novoJogo = req.body;
 
-    // Verifica se os campos obrigatórios existem
+    // Verifica os campos obrigatórios
     if (
         !novoJogo.id ||
         !novoJogo.nome ||
@@ -48,15 +43,6 @@ app.post('/jogos', (req, res) => {
     ) {
         return res.status(400).json({
             mensagem: 'Todos os campos são obrigatórios.'
-        });
-    }
-
-    // Verifica se o ID já existe
-    const jogoExistente = jogos.find(jogo => jogo.id === novoJogo.id);
-
-    if (jogoExistente) {
-        return res.status(409).json({
-            mensagem: 'Já existe um jogo com esse ID.'
         });
     }
 
@@ -71,24 +57,40 @@ app.post('/jogos', (req, res) => {
         });
     }
 
-    // Cadastra o jogo
-    jogos.push(novoJogo);
+    try {
+        const resultado = await pool.query(
+            `INSERT INTO jogos (id, nome, preco, categoria)
+             VALUES ($1, $2, $3, $4)
+             RETURNING *`,
+            [
+                novoJogo.id,
+                novoJogo.nome,
+                novoJogo.preco,
+                novoJogo.categoria
+            ]
+        );
 
-    res.status(201).json(novoJogo);
-});
+        res.status(201).json(resultado.rows[0]);
 
-app.put('/jogos/:id', (req, res) => {
-    const id = req.params.id;
-    const jogoAtualizado = req.body;
+    } catch (erro) {
+        // Verifica se o ID já existe no banco
+        if (erro.code === '23505') {
+            return res.status(409).json({
+                mensagem: 'Já existe um jogo com esse ID.'
+            });
+        }
 
-    // Verifica se o jogo existe
-    const indice = jogos.findIndex(jogo => jogo.id === id);
+        console.error('Erro ao cadastrar jogo:', erro);
 
-    if (indice === -1) {
-        return res.status(404).json({
-            mensagem: 'Jogo não encontrado.'
+        res.status(500).json({
+            mensagem: 'Erro ao cadastrar jogo no banco de dados.'
         });
     }
+});
+
+app.put('/jogos/:id', async (req, res) => {
+    const id = req.params.id;
+    const jogoAtualizado = req.body;
 
     // Verifica os campos obrigatórios
     if (
@@ -102,7 +104,7 @@ app.put('/jogos/:id', (req, res) => {
         });
     }
 
-    // Impede a alteração do ID do jogo
+    // Impede a alteração do ID
     if (jogoAtualizado.id !== id) {
         return res.status(400).json({
             mensagem: 'O ID do jogo não pode ser alterado.'
@@ -120,29 +122,178 @@ app.put('/jogos/:id', (req, res) => {
         });
     }
 
-    // Atualiza o jogo
-    jogos[indice] = jogoAtualizado;
+    try {
+        const resultado = await pool.query(
+            `UPDATE jogos
+             SET nome = $1,
+                 preco = $2,
+                 categoria = $3
+             WHERE id = $4
+             RETURNING *`,
+            [
+                jogoAtualizado.nome,
+                jogoAtualizado.preco,
+                jogoAtualizado.categoria,
+                id
+            ]
+        );
 
-    res.json(jogos[indice]);
+        // Verifica se encontrou o jogo
+        if (resultado.rows.length === 0) {
+            return res.status(404).json({
+                mensagem: 'Jogo não encontrado.'
+            });
+        }
+
+        res.json(resultado.rows[0]);
+
+    } catch (erro) {
+        console.error('Erro ao atualizar jogo:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao atualizar jogo no banco de dados.'
+        });
+    }
 });
 
-app.delete('/jogos/:id', (req, res) => {
+app.delete('/jogos/:id', async (req, res) => {
     const id = req.params.id;
 
-    const indice = jogos.findIndex(jogo => jogo.id === id);
+    try {
+        const resultado = await pool.query(
+            'DELETE FROM jogos WHERE id = $1 RETURNING *',
+            [id]
+        );
 
-    if (indice === -1) {
-        return res.status(404).json({
-            mensagem: 'Jogo não encontrado.'
+        if (resultado.rows.length === 0) {
+            return res.status(404).json({
+                mensagem: 'Jogo não encontrado.'
+            });
+        }
+
+        res.json({
+            mensagem: 'Jogo removido com sucesso!',
+            jogo: resultado.rows[0]
+        });
+
+    } catch (erro) {
+        console.error('Erro ao excluir jogo:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao excluir jogo no banco de dados.'
+        });
+    }
+});
+
+app.post('/pedidos', async (req, res) => {
+    const { itens } = req.body;
+
+    // Verifica se os itens foram enviados corretamente
+    if (!Array.isArray(itens) || itens.length === 0) {
+        return res.status(400).json({
+            mensagem: 'O pedido precisa conter pelo menos um jogo.'
         });
     }
 
-    const jogoRemovido = jogos.splice(indice, 1);
+    // Valida os itens recebidos
+    const ids = new Set();
 
-    res.json({
-        mensagem: 'Jogo removido com sucesso!',
-        jogo: jogoRemovido[0]
-    });
+    for (const item of itens) {
+        if (
+            !item.jogo_id ||
+            !Number.isSafeInteger(item.quantidade) ||
+            item.quantidade < 1 ||
+            ids.has(item.jogo_id)
+        ) {
+            return res.status(400).json({
+                mensagem: 'Os itens do pedido são inválidos.'
+            });
+        }
+
+        ids.add(item.jogo_id);
+    }
+
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        // Busca os jogos e seus preços diretamente no banco
+        const resultado = await client.query(
+            `SELECT id, nome, preco
+             FROM jogos
+             WHERE id = ANY($1::varchar[])
+             FOR SHARE`,
+            [[...ids]]
+        );
+
+        if (resultado.rows.length !== ids.size) {
+            await client.query('ROLLBACK');
+
+            return res.status(400).json({
+                mensagem: 'Um ou mais jogos não foram encontrados.'
+            });
+        }
+
+        const jogosBanco = new Map(
+            resultado.rows.map(jogo => [jogo.id, jogo])
+        );
+
+        // Calcula o total utilizando os preços do banco
+        const valorTotal = itens.reduce((total, item) => {
+            const jogo = jogosBanco.get(item.jogo_id);
+
+            return total + Number(jogo.preco) * item.quantidade;
+        }, 0);
+
+        const totalFormatado = Number(valorTotal.toFixed(2));
+
+        // Cria o pedido
+        const pedido = await client.query(
+            `INSERT INTO pedidos (valor_total)
+             VALUES ($1)
+             RETURNING *`,
+            [totalFormatado]
+        );
+
+        const pedidoCriado = pedido.rows[0];
+
+        // Registra cada jogo dentro do pedido
+        for (const item of itens) {
+            const jogo = jogosBanco.get(item.jogo_id);
+
+            await client.query(
+                `INSERT INTO itens_pedido
+                 (pedido_id, jogo_id, quantidade, preco_unitario)
+                 VALUES ($1, $2, $3, $4)`,
+                [
+                    pedidoCriado.id,
+                    jogo.id,
+                    item.quantidade,
+                    jogo.preco
+                ]
+            );
+        }
+
+        await client.query('COMMIT');
+
+        res.status(201).json({
+            mensagem: 'Pedido realizado com sucesso!',
+            pedido: pedidoCriado
+        });
+
+    } catch (erro) {
+        await client.query('ROLLBACK');
+
+        console.error('Erro ao registrar pedido:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao registrar pedido.'
+        });
+
+    } finally {
+        client.release();
+    }
 });
 
 const PORT = 3000;
@@ -152,6 +303,3 @@ app.listen(PORT, () => {
 });
 
 
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-});

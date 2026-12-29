@@ -7,6 +7,7 @@ import { jogos } from './js/jogos.js';
 
 import {
     carrinho,
+    sincronizarCarrinhoComCatalogo,
     configurarCarrinho,
     adicionarAoCarrinho,
     removerDoCarrinho,
@@ -19,7 +20,8 @@ import {
     favoritos,
     alternarFavorito,
     configurarFavoritos,
-    renderFavoritos
+    renderFavoritos,
+    atualizarCatalogoFavoritos,
 } from './js/favoritos.js';
 
 import {
@@ -48,6 +50,8 @@ import {
     abrirModal as abrirModalModulo,
     iniciarModal
 } from './js/modal.js';
+
+import { buscarJogosAPI } from './js/api.js';
 
 
 // ==========================================
@@ -129,6 +133,26 @@ function formatarPreco(preco) {
         style: 'currency',
         currency: 'BRL'
     });
+}
+
+function combinarJogos(jogosBanco) {
+    return jogosBanco.map(jogoBanco => {
+        const jogoVisual = jogos.find(
+            jogo => jogo.id === jogoBanco.id
+        );
+
+        if (!jogoVisual) {
+            console.warn(`Dados visuais não encontrados: ${jogoBanco.id}`);
+            return null;
+        }
+
+        return {
+            ...jogoVisual,
+            nome: jogoBanco.nome,
+            preco: Number(jogoBanco.preco),
+            categoria: jogoBanco.categoria
+        };
+    }).filter(Boolean);
 }
 
 
@@ -431,11 +455,51 @@ function aplicarFiltro() {
 // INICIALIZAÇÃO DO SITE
 // ==========================================
 
-renderJogos();
-renderCarrinhoModulo();
-renderFavoritos();
+async function inicializarGameVault() {
+    try {
+        // Busca os jogos no backend
+        const jogosBanco = await buscarJogosAPI();
 
-iniciarBusca();
-iniciarFiltros();
-iniciarOrdenacao(sortSelect);
-iniciarModal();
+        // Combina os dados do banco com os dados visuais
+        const jogosCombinados = combinarJogos(jogosBanco);
+
+        // Atualiza o catálogo original sem perder sua referência
+        jogos.splice(0, jogos.length, ...jogosCombinados);
+
+
+        atualizarCatalogoFavoritos();
+        sincronizarCarrinhoComCatalogo();
+
+        // Atualiza o mapa utilizado pelos filtros
+        jogosPorId.clear();
+
+        jogos.forEach(jogo => {
+            jogosPorId.set(jogo.id, jogo);
+        });
+
+        // Atualiza a ordenação com o catálogo carregado
+        configurarOrdenacao({
+            jogos,
+            atualizarJogos: renderJogos
+        });
+
+        // Renderiza os jogos
+        renderJogos();
+
+        renderCarrinhoModulo();
+        renderFavoritos();
+
+        // Inicializa os eventos
+        iniciarBusca();
+        iniciarFiltros();
+        iniciarOrdenacao(sortSelect);
+        iniciarModal();
+
+        console.log('GameVault inicializado com sucesso!');
+
+    } catch (erro) {
+        console.error('Erro ao inicializar o GameVault:', erro);
+    }
+}
+
+inicializarGameVault();

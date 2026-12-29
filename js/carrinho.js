@@ -120,3 +120,26 @@ export function renderCarrinho() {
         carrinhoList.append(item);
     });
 }
+
+export function sincronizarCarrinhoComCatalogo() {
+    carrinho = carrinho
+        .map(item => {
+            const jogoAtualizado = jogos.find(
+                jogo => jogo.id === item.id
+            );
+
+            if (!jogoAtualizado) return null;
+
+            return {
+                ...jogoAtualizado,
+                quantidade: item.quantidade
+            };
+        })
+        .filter(Boolean);
+
+    try {
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    } catch (erro) {
+        console.error('Erro ao sincronizar carrinho:', erro);
+    }
+}

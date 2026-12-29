@@ -1,15 +1,37 @@
 import { jogos } from './jogos.js';
 
-const idsValidos = new Set(jogos.map(jogo => jogo.id));
+let idsValidos = new Set(jogos.map(jogo => jogo.id));
+
 export let favoritos = [];
+
 try {
     const salvo = localStorage.getItem('favoritos');
     const ids = salvo ? JSON.parse(salvo) : [];
-    if (Array.isArray(ids)) favoritos = [...new Set(ids.filter(id => typeof id === 'string' && idsValidos.has(id)))];
+
+    if (Array.isArray(ids)) {
+        favoritos = [
+            ...new Set(
+                ids.filter(id =>
+                    typeof id === 'string' && idsValidos.has(id)
+                )
+            )
+        ];
+    }
 } catch (erro) {
     console.error('Erro ao carregar favoritos:', erro);
 }
 
+export function atualizarCatalogoFavoritos() {
+    idsValidos = new Set(jogos.map(jogo => jogo.id));
+
+    favoritos = favoritos.filter(id => idsValidos.has(id));
+
+    try {
+        localStorage.setItem('favoritos', JSON.stringify(favoritos));
+    } catch (erro) {
+        console.error('Erro ao sincronizar favoritos:', erro);
+    }
+}
 let elementos = {};
 let formatarPreco = preco => String(preco);
 let atualizarJogos = () => {};
