@@ -149,8 +149,10 @@ O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilid
 - [x] Cálculo de subtotais e total.
 - [x] Persistência do carrinho com `localStorage`.
 - [x] Validação dos dados recuperados do armazenamento.
+- [x] Sincronização dos dados do carrinho com o catálogo da API.
 - [x] Lista de favoritos.
 - [x] Persistência dos favoritos com `localStorage`.
+- [x] Sincronização dos favoritos com o catálogo da API.
 - [x] Modal de detalhes dos jogos.
 - [x] Galeria de screenshots e trailers.
 - [x] Navegação pela galeria.
@@ -160,28 +162,41 @@ O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilid
 - [x] Layout responsivo.
 - [x] Organização modular do JavaScript e CSS.
 - [x] Melhorias de foco visível e movimento reduzido.
-- [x] Checkout simulado.
-- [x] Tela de confirmação de compra.
-- [x] Publicação no GitHub Pages.
+- [x] Checkout com resumo da compra.
+- [x] Integração do checkout com o Back-end.
+- [x] Registro de pedidos no PostgreSQL.
+- [x] Registro dos itens de cada pedido.
+- [x] Cálculo e validação dos valores no Back-end.
+- [x] Transações no PostgreSQL para garantir a integridade dos pedidos.
+- [x] Tela de confirmação com número e valor do pedido.
+- [x] Publicação do Front-end no GitHub Pages.
 
 ### Próximas etapas
 
 #### Etapa 1 — Banco de dados e fundamentos
-- [ ] Estudar os fundamentos de bancos de dados relacionais.
-- [ ] Aprender SQL e operações CRUD.
-- [ ] Escolher e configurar o PostgreSQL.
-- [ ] Planejar a estrutura e os relacionamentos das tabelas.
-- [ ] Criar tabelas para usuários, jogos, pedidos e itens dos pedidos.
+- [x] Estudar os fundamentos de bancos de dados relacionais.
+- [x] Aprender SQL e operações CRUD.
+- [x] Escolher e configurar o PostgreSQL.
+- [x] Planejar a estrutura e os relacionamentos das tabelas.
+- [x] Criar a tabela de jogos.
+- [x] Criar a tabela de pedidos.
+- [x] Criar a tabela de itens dos pedidos.
+- [ ] Planejar e criar a tabela de usuários.
 
 #### Etapa 2 — Backend e integração
-- [ ] Estudar os fundamentos de desenvolvimento Back-end.
-- [ ] Escolher e configurar uma tecnologia para o servidor.
-- [ ] Desenvolver uma API para comunicação com o banco de dados.
-- [ ] Integrar o Front-end com o Back-end.
+- [x] Estudar e configurar o ambiente de desenvolvimento Back-end com Node.js.
+- [x] Configurar o servidor com Express.
+- [x] Configurar a conexão com PostgreSQL utilizando `pg`.
+- [x] Desenvolver uma API REST para comunicação com o banco de dados.
+- [x] Implementar operações CRUD para jogos.
+- [x] Integrar o Front-end com o Back-end.
+- [x] Carregar o catálogo de jogos a partir do banco de dados.
+- [x] Adaptar o checkout para registrar pedidos no banco de dados.
+- [x] Implementar validação dos pedidos no servidor.
 - [ ] Implementar cadastro e autenticação de usuários.
 - [ ] Vincular carrinho e favoritos aos usuários.
-- [ ] Adaptar o checkout para registrar pedidos no banco de dados.
 - [ ] Implementar o histórico de compras persistente.
+- [ ] Criar uma rota para consultar pedidos anteriores.
 - [ ] Exibir pedidos anteriores, datas, jogos, quantidades e valores.
 
 #### Etapa 3 — Evolução e otimização
@@ -190,8 +205,8 @@ O projeto utiliza módulos JavaScript e arquivos CSS separados por responsabilid
 - [ ] Implementar testes automatizados.
 - [ ] Continuar aprimorando a acessibilidade.
 - [ ] Expandir o catálogo e as funcionalidades da loja.
-
----
+- [ ] Preparar o Back-end para implantação em produção.
+- [ ] Publicar a aplicação completa com Front-end e Back-end integrados.
 
 ## Como executar localmente
 
