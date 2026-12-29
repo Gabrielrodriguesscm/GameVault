@@ -79,7 +79,9 @@ app.post('/jogos', (req, res) => {
 
 app.put('/jogos/:id', (req, res) => {
     const id = req.params.id;
+    const jogoAtualizado = req.body;
 
+    // Verifica se o jogo existe
     const indice = jogos.findIndex(jogo => jogo.id === id);
 
     if (indice === -1) {
@@ -88,7 +90,38 @@ app.put('/jogos/:id', (req, res) => {
         });
     }
 
-    jogos[indice] = req.body;
+    // Verifica os campos obrigatórios
+    if (
+        !jogoAtualizado.id ||
+        !jogoAtualizado.nome ||
+        jogoAtualizado.preco === undefined ||
+        !jogoAtualizado.categoria
+    ) {
+        return res.status(400).json({
+            mensagem: 'Todos os campos são obrigatórios.'
+        });
+    }
+
+    // Impede a alteração do ID do jogo
+    if (jogoAtualizado.id !== id) {
+        return res.status(400).json({
+            mensagem: 'O ID do jogo não pode ser alterado.'
+        });
+    }
+
+    // Valida o preço
+    if (
+        typeof jogoAtualizado.preco !== 'number' ||
+        !Number.isFinite(jogoAtualizado.preco) ||
+        jogoAtualizado.preco < 0
+    ) {
+        return res.status(400).json({
+            mensagem: 'O preço deve ser um número válido e não negativo.'
+        });
+    }
+
+    // Atualiza o jogo
+    jogos[indice] = jogoAtualizado;
 
     res.json(jogos[indice]);
 });

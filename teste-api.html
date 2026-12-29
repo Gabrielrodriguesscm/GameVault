@@ -62,10 +62,11 @@
                         'Content-Type': 'application/json'
                     },
                  body: JSON.stringify({
-    id: 'jogo-preco-negativo',
-    nome: 'Jogo de Teste',
-    preco: -10,
-    categoria: 'Ação'
+    id: 'hollow-knight',
+    nome: 'Hollow Knight',
+    preco: 46.99,
+    categoria: 'Metroidvania'
+
 })
                 });
 
@@ -104,8 +105,10 @@
                 });
 
                 if (!resposta.ok) {
-                    throw new Error('Não foi possível atualizar o jogo.');
-                }
+    const erro = await resposta.json();
+
+    throw new Error(erro.mensagem);
+}
 
                 const jogoAtualizado = await resposta.json();
 
