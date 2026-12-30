@@ -296,6 +296,50 @@ app.post('/pedidos', async (req, res) => {
     }
 });
 
+app.get('/pedidos', async (req, res) => {
+    try {
+        const resultado = await pool.query(`
+            SELECT
+                p.id AS pedido_id,
+                p.data_pedido,
+                p.valor_total,
+
+                JSON_AGG(
+                    JSON_BUILD_OBJECT(
+                        'jogo_id', j.id,
+                        'nome', j.nome,
+                        'quantidade', ip.quantidade,
+                        'preco_unitario', ip.preco_unitario
+                    )
+                ) AS itens
+
+            FROM pedidos p
+
+            INNER JOIN itens_pedido ip
+                ON p.id = ip.pedido_id
+
+            INNER JOIN jogos j
+                ON ip.jogo_id = j.id
+
+            GROUP BY
+                p.id,
+                p.data_pedido,
+                p.valor_total
+
+            ORDER BY p.id DESC
+        `);
+
+        res.json(resultado.rows);
+
+    } catch (erro) {
+        console.error('Erro ao buscar pedidos:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao buscar pedidos no banco de dados.'
+        });
+    }
+});
+
 const PORT = 3000;
 
 app.listen(PORT, () => {

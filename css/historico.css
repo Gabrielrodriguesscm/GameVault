@@ -1,0 +1,213 @@
+
+/* =================================
+   GAMEVAULT - HISTÓRICO DE COMPRAS
+================================= */
+
+.historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+}
+
+.historico-header .logo {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-voltar {
+    background: #9147ff;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-voltar:hover {
+    background: #772ce8;
+}
+
+.historico-container {
+    width: min(900px, 90%);
+    margin: 60px auto;
+}
+
+.historico-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.historico-intro h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.historico-intro p {
+    color: #b8b8c5;
+}
+
+#historico-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#historico-carregando {
+    text-align: center;
+    color: #b8b8c5;
+}
+
+/* =================================
+   CARDS DO HISTÓRICO
+================================= */
+
+.pedido-card {
+    background: #171321;
+    border: 1px solid #30263f;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.pedido-card:hover {
+    border-color: #9147ff;
+    transform: translateY(-2px);
+}
+
+.pedido-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #30263f;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+}
+
+.pedido-cabecalho h2 {
+    color: #a970ff;
+    font-size: 1.3rem;
+}
+
+.pedido-cabecalho p {
+    color: #b8b8c5;
+    font-size: 0.9rem;
+}
+
+.pedido-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pedido-item {
+    padding: 12px;
+    background: #211a2e;
+    border-radius: 8px;
+}
+
+.pedido-item h3 {
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.pedido-item p {
+    color: #b8b8c5;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.pedido-total {
+    border-top: 1px solid #30263f;
+    margin-top: 18px;
+    padding-top: 18px;
+    text-align: right;
+    color: #a970ff;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .pedido-card {
+        padding: 16px;
+    }
+
+    .pedido-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.pedido-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.pedido-imagem {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.pedido-item h3 {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    .pedido-imagem {
+        width: 70px;
+        height: 95px;
+    }
+}
+
+/* =================================
+   ESTADOS DO HISTÓRICO
+================================= */
+
+.historico-vazio,
+.historico-erro {
+    text-align: center;
+    background: #171321;
+    border: 1px solid #30263f;
+    border-radius: 14px;
+    padding: 40px 20px;
+}
+
+.historico-vazio h2,
+.historico-erro h2 {
+    margin-bottom: 12px;
+    color: #a970ff;
+}
+
+.historico-vazio p,
+.historico-erro p {
+    color: #b8b8c5;
+    margin-bottom: 20px;
+}
+
+.historico-vazio a,
+.historico-erro button {
+    display: inline-block;
+    background: #9147ff;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+.historico-vazio a:hover,
+.historico-erro button:hover {
+    background: #772ce8;
+}
