@@ -6,6 +6,7 @@
 // 1. RECUPERA OS DADOS DO CARRINHO
 
 import { carrinho, limparCarrinho } from './carrinho.js';
+import { obterToken, encerrarSessao } from './sessao.js';
 
 
 // 2. SELECIONA OS ELEMENTOS DO HTML
@@ -131,6 +132,7 @@ function iniciarCheckout() {
 
 // 9. CONFIRMA O PEDIDO
 
+
 async function confirmarPedido() {
 
     // Impede confirmações duplicadas
@@ -139,6 +141,14 @@ async function confirmarPedido() {
     }
 
     if (carrinho.length === 0 || !validarCarrinho()) {
+        return;
+    }
+
+    // Recupera o token da sessão
+    const token = obterToken();
+
+    if (!token) {
+        encerrarSessao();
         return;
     }
 
@@ -153,18 +163,25 @@ async function confirmarPedido() {
             quantidade: jogo.quantidade
         }));
 
-        // Envia o pedido para a API
+        // Envia o pedido autenticado para a API
         const resposta = await fetch('http://localhost:3000/pedidos', {
             method: 'POST',
 
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
 
             body: JSON.stringify({ itens })
         });
 
         const dados = await resposta.json();
+
+        // Verifica se a sessão expirou ou o token é inválido
+        if (resposta.status === 401 || resposta.status === 403) {
+            encerrarSessao();
+            return;
+        }
 
         // Verifica se o backend retornou algum erro
         if (!resposta.ok) {
@@ -197,6 +214,7 @@ async function confirmarPedido() {
         confirmarCompraButton.textContent = 'Confirmar compra';
     }
 }
+
 
 
 // 10. CONFIGURA OS EVENTOS

@@ -1,12 +1,39 @@
 import express from 'express';
 import cors from 'cors';
 import pool from './database.js';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 
 const app = express();
 
 app.use(express.json());
 
 app.use(cors());
+
+function autenticarToken(req, res, next) {
+    const authHeader = req.headers['authorization'];
+
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) {
+        return res.status(401).json({
+            mensagem: 'Token não fornecido.'
+        });
+    }
+
+    jwt.verify(token, process.env.JWT_SECRET, (erro, usuario) => {
+        if (erro) {
+            return res.status(403).json({
+                mensagem: 'Token inválido ou expirado.'
+            });
+        }
+
+        req.usuario = usuario;
+        next();
+    });
+}
+
+
 
 
 
@@ -185,7 +212,7 @@ app.delete('/jogos/:id', async (req, res) => {
     }
 });
 
-app.post('/pedidos', async (req, res) => {
+app.post('/pedidos', autenticarToken, async (req, res) => {
     const { itens } = req.body;
 
     // Verifica se os itens foram enviados corretamente
@@ -250,11 +277,11 @@ app.post('/pedidos', async (req, res) => {
 
         // Cria o pedido
         const pedido = await client.query(
-            `INSERT INTO pedidos (valor_total)
-             VALUES ($1)
-             RETURNING *`,
-            [totalFormatado]
-        );
+            `INSERT INTO pedidos (usuario_id, valor_total)
+     VALUES ($1, $2)
+     RETURNING *`,
+            [req.usuario.id, totalFormatado]
+        ); 
 
         const pedidoCriado = pedido.rows[0];
 
@@ -296,7 +323,7 @@ app.post('/pedidos', async (req, res) => {
     }
 });
 
-app.get('/pedidos', async (req, res) => {
+app.get('/pedidos', autenticarToken, async (req, res) => {
     try {
         const resultado = await pool.query(`
             SELECT
@@ -321,13 +348,15 @@ app.get('/pedidos', async (req, res) => {
             INNER JOIN jogos j
                 ON ip.jogo_id = j.id
 
+            WHERE p.usuario_id = $1
+
             GROUP BY
                 p.id,
                 p.data_pedido,
                 p.valor_total
 
             ORDER BY p.id DESC
-        `);
+        `, [req.usuario.id]);
 
         res.json(resultado.rows);
 
@@ -335,10 +364,180 @@ app.get('/pedidos', async (req, res) => {
         console.error('Erro ao buscar pedidos:', erro);
 
         res.status(500).json({
-            mensagem: 'Erro ao buscar pedidos no banco de dados.'
+            mensagem: 'Erro ao buscar pedidos.'
         });
     }
 });
+
+app.post('/usuarios', async (req, res) => {
+    const { nome, email, senha } = req.body;
+
+    if (
+        typeof nome !== 'string' ||
+        typeof email !== 'string' ||
+        typeof senha !== 'string'
+    ) {
+        return res.status(400).json({
+            mensagem: 'Os dados enviados são inválidos.'
+        });
+    }
+
+    // Valida os campos obrigatórios
+    if (
+        !nome.trim() ||
+        !email.trim() ||
+        !senha
+    ) {
+        return res.status(400).json({
+            mensagem: 'Nome, e-mail e senha são obrigatórios.'
+        });
+    }
+    // Valida o tamanho da senha
+    if (senha.length < 8) {
+        return res.status(400).json({
+            mensagem: 'A senha deve ter pelo menos 8 caracteres.'
+        });
+    }
+
+    try {
+        // Gera o hash da senha
+        const senhaHash = await bcrypt.hash(senha, 10);
+
+        // Cadastra o usuário no banco
+        const resultado = await pool.query(
+            `INSERT INTO usuarios (nome, email, senha_hash)
+             VALUES ($1, $2, $3)
+             RETURNING id, nome, email, data_criacao`,
+            [nome.trim(), email.trim().toLowerCase(), senhaHash]
+        );
+
+        res.status(201).json({
+            mensagem: 'Usuário cadastrado com sucesso!',
+            usuario: resultado.rows[0]
+        });
+
+    } catch (erro) {
+        // Verifica se o e-mail já existe
+        if (erro.code === '23505') {
+            return res.status(409).json({
+                mensagem: 'Este e-mail já está cadastrado.'
+            });
+        }
+
+        console.error('Erro ao cadastrar usuário:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao cadastrar usuário.'
+        });
+    }
+});
+
+app.post('/login', async (req, res) => {
+    const { email, senha } = req.body;
+
+    // Valida os dados recebidos
+    if (
+        typeof email !== 'string' ||
+        typeof senha !== 'string' ||
+        !email.trim() ||
+        !senha
+    ) {
+        return res.status(400).json({
+            mensagem: 'E-mail e senha são obrigatórios.'
+        });
+    }
+
+    try {
+        // Procura o usuário pelo e-mail
+        const resultado = await pool.query(
+            `SELECT id, nome, email, senha_hash
+             FROM usuarios
+             WHERE email = $1`,
+            [email.trim().toLowerCase()]
+        );
+
+        // Verifica se o usuário existe
+        if (resultado.rows.length === 0) {
+            return res.status(401).json({
+                mensagem: 'E-mail ou senha incorretos.'
+            });
+        }
+
+        const usuario = resultado.rows[0];
+
+        // Compara a senha com o hash armazenado
+        const senhaCorreta = await bcrypt.compare(
+            senha,
+            usuario.senha_hash
+        );
+
+        if (!senhaCorreta) {
+            return res.status(401).json({
+                mensagem: 'E-mail ou senha incorretos.'
+            });
+        }
+
+
+        // Gera o token de autenticação
+        const token = jwt.sign(
+            {
+                id: usuario.id
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: '1h'
+            }
+        );
+
+        // Retorna os dados públicos e o token
+        res.json({
+            mensagem: 'Login realizado com sucesso!',
+            token,
+            usuario: {
+                id: usuario.id,
+                nome: usuario.nome,
+                email: usuario.email
+            }
+        });
+    } catch (erro) {
+        console.error('Erro ao realizar login:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro interno ao realizar login.'
+        });
+    }
+});
+
+
+app.get('/perfil', autenticarToken, async (req, res) => {
+    try {
+        const resultado = await pool.query(
+            `SELECT id, nome, email, data_criacao
+             FROM usuarios
+             WHERE id = $1`,
+            [req.usuario.id]
+        );
+
+        if (resultado.rows.length === 0) {
+            return res.status(404).json({
+                mensagem: 'Usuário não encontrado.'
+            });
+        }
+
+        res.json({
+            mensagem: 'Perfil carregado com sucesso!',
+            usuario: resultado.rows[0]
+        });
+
+    } catch (erro) {
+        console.error('Erro ao buscar perfil:', erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao buscar dados do perfil.'
+        });
+    }
+});
+
 
 const PORT = 3000;
 

@@ -1,0 +1,97 @@
+
+.perfil-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.perfil-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 32px;
+    background: #191321;
+    border: 1px solid #352442;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.perfil-card h1 {
+    color: #a855f7;
+    margin-bottom: 20px;
+}
+
+.perfil-card h2 {
+    margin-bottom: 25px;
+}
+
+.perfil-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #9333ea;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.perfil-informacoes {
+    text-align: left;
+}
+
+.perfil-campo {
+    margin-bottom: 20px;
+}
+
+.perfil-campo span {
+    display: block;
+    color: #b9a9c9;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.perfil-campo p {
+    padding: 12px;
+    background: #100c16;
+    border: 1px solid #352442;
+    border-radius: 7px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+#logout-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #9333ea;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#logout-btn:hover {
+    background: #7e22ce;
+}
+
+.perfil-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    color: #c084fc;
+    text-decoration: none;
+}
+
+.perfil-voltar:hover {
+    text-decoration: underline;
+}
+
+#perfil-mensagem {
+    color: #f87171;
+    margin-top: 12px;
+}

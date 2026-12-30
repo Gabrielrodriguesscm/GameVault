@@ -36,16 +36,41 @@
                 aria-label="Sugestões de jogos"></ul>
         </div>
 
-        <nav>
+
+        <nav class="navegacao-principal">
             <ul>
-                <li><a href="#topo">Início</a></li>
-                <li><a href="#games">Jogos</a></li>
-                <li><a href="#filtros">Gêneros</a></li>
-                <li><a href="#favorites-section">♡ Favoritos</a></li>
-                <li><a href="#sobre">Sobre</a></li>
+                <li>
+                    <a href="#games">Jogos</a>
+                </li>
 
                 <li>
-                    <a href="./historico.html">Histórico de compras</a>
+                    <a href="#filtros">Gêneros</a>
+                </li>
+
+                <li>
+                    <a href="#favorites-section">♡ Favoritos</a>
+                </li>
+
+                <li id="usuario-menu" class="usuario-menu hidden">
+                    <details class="conta-dropdown">
+                        <summary>Minha conta</summary>
+
+                        <div class="conta-dropdown-conteudo">
+                            <span id="usuario-nome"></span>
+
+                            <a href="./perfil.html">Meu perfil</a>
+
+                            <a href="./historico.html">Histórico de compras</a>
+
+                            <button type="button" id="logout-btn">
+                                Sair da conta
+                            </button>
+                        </div>
+                    </details>
+                </li>
+
+                <li id="login-menu">
+                    <a href="./login.html">Entrar</a>
                 </li>
 
                 <li>
@@ -67,6 +92,7 @@
                 </li>
             </ul>
         </nav>
+
 
         <aside id="carrinho-painel" aria-label="Carrinho de compras">
 
@@ -232,8 +258,9 @@
         </div>
     </div>
 
-    <!-- Por enquanto, mantemos o JavaScript original -->
+
     <script type="module" src="./script.js"></script>
+    <script type="module" src="./js/menu-usuario.js"></script>
 
 </body>
 

@@ -1,4 +1,5 @@
 import { jogos } from './jogos.js';
+import { obterToken, encerrarSessao } from './sessao.js';
 
 const API_URL = 'http://localhost:3000';
 
@@ -79,9 +80,27 @@ function criarPedido(pedido) {
     return card;
 }
 
+
 async function buscarPedidos() {
     try {
-        const resposta = await fetch(`${API_URL}/pedidos`);
+        const token = obterToken();
+
+        if (!token) {
+            encerrarSessao();
+            return;
+        }
+
+        const resposta = await fetch(`${API_URL}/pedidos`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (resposta.status === 401 || resposta.status === 403) {
+            encerrarSessao();
+            return;
+        }
 
         if (!resposta.ok) {
             throw new Error('Não foi possível buscar os pedidos.');
@@ -93,12 +112,12 @@ async function buscarPedidos() {
 
         if (pedidos.length === 0) {
             historicoPedidos.innerHTML = `
-        <div class="historico-vazio">
-            <h2>Nenhuma compra encontrada</h2>
-            <p>Você ainda não realizou compras no GameVault.</p>
-            <a href="./index.html">Explorar jogos</a>
-        </div>
-    `;
+                <div class="historico-vazio">
+                    <h2>Nenhuma compra encontrada</h2>
+                    <p>Você ainda não realizou compras no GameVault.</p>
+                    <a href="./index.html">Explorar jogos</a>
+                </div>
+            `;
             return;
         }
 
@@ -112,18 +131,19 @@ async function buscarPedidos() {
         console.error('Erro ao buscar histórico:', erro);
 
         historicoPedidos.innerHTML = `
-    <div class="historico-erro">
-        <h2>Ops! Algo deu errado.</h2>
-        <p>Não foi possível carregar seu histórico de compras.</p>
-        <button type="button" id="tentar-novamente">
-            Tentar novamente
-        </button>
-    </div>
-`;
+            <div class="historico-erro">
+                <h2>Ops! Algo deu errado.</h2>
+                <p>Não foi possível carregar seu histórico de compras.</p>
+                <button type="button" id="tentar-novamente">
+                    Tentar novamente
+                </button>
+            </div>
+        `;
 
         document.querySelector('#tentar-novamente')
             .addEventListener('click', buscarPedidos);
     }
 }
+
 
 buscarPedidos();

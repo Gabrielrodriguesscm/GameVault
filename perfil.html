@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil | GameVault</title>
+
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./css/login.css">
+    <link rel="stylesheet" href="./css/perfil.css">
+</head>
+
+<body>
+
+    <main class="perfil-container">
+
+        <section class="perfil-card">
+
+            <h1>GameVault</h1>
+            <h2>Meu perfil</h2>
+
+            <div class="perfil-avatar" id="perfil-avatar">
+                ?
+            </div>
+
+            <div class="perfil-informacoes">
+
+                <div class="perfil-campo">
+                    <span>Nome</span>
+                    <p id="perfil-nome">Carregando...</p>
+                </div>
+
+                <div class="perfil-campo">
+                    <span>E-mail</span>
+                    <p id="perfil-email">Carregando...</p>
+                </div>
+
+                <div class="perfil-campo">
+                    <span>Membro desde</span>
+                    <p id="perfil-data">Carregando...</p>
+                </div>
+
+            </div>
+
+            <p id="perfil-mensagem"></p>
+
+            <button type="button" id="logout-btn">
+                Sair da conta
+            </button>
+
+            <a href="./index.html" class="perfil-voltar">
+                Voltar à loja
+            </a>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/perfil.js"></script>
+
+</body>
+
+</html>
